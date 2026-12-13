@@ -1,0 +1,82 @@
+# ETF Momentum Rotation
+# Rules come from prompt.html and the original script ETF_Momentum_Test_1.py.
+# Plain-language description (including the known gaps vs the original): strategy.md.
+#
+# CLOSEST FAITHFUL CONFIG, NOT AN EXACT COPY. Known gaps (details in strategy.md):
+#   1. The original ranks ALL ETFs and, if a top-6 ETF is below its 200-DMA, leaves that slot in cash
+#      ("no substitution with #7"). The framework ranks only ETFs that pass the entry filters
+#      (eligible pool), so the next-best ETF that passes the 200-DMA takes the slot instead.
+#      The blocks have no "no-substitution" option, so this is NOT approximated silently: it is a gap.
+#   2. The original dropped an ETF for the whole run if it had fewer than 262 rows in total; the
+#      framework scores an ETF from the date it has 262 rows of its own history.
+#   3. Fill model: original = same close, framework = next open.
+#   4. The original used yfinance's default Close (adjusted in recent yfinance versions); the framework
+#      uses the raw close from its price store.
+
+name: "etf_momentum"
+description: "NSE ETF momentum rotation, top 6 of 54 ETFs, 200-DMA entry gate, monthly rebalance"
+
+universe: "etf"            # the 54 ETFs in core/data/etf_universe.py
+benchmark: "^CRSLDX"       # Nifty 500 index, as in the original
+
+# First trading day of each month.
+schedule:
+  frequency: "monthly"     # weekly | biweekly | monthly
+
+# Signal on the close of the rebalance day, fill at the next trading day's open.
+# The original filled at the same close ("same_close"), so numbers will differ.
+execution:
+  signal_on: "close"
+  fill: "next_open"
+
+capital:
+  initial_capital: 1000000   # INR (10 lakh), as in the prompt
+  n_hold: 6                  # hold the top 6 ETFs
+  sizing: "equal_weight"
+
+# Same momentum score as the stock strategies.
+score:
+  block: "momentum_score"
+  params:
+    lookbacks: [21, 63, 126, 252]
+    weights: [0.15, 0.40, 0.30, 0.15]
+    min_history: 262
+
+# The ETF script has ONE entry gate: price above its 200-day average.
+# (No 52-week-high filter and no monthly RSI filter, unlike the stock strategies.)
+entry_filters:
+  - block: "dma_gate"
+    params:
+      period: 200
+
+# No regime filter in the ETF strategy.
+regime: null
+
+# Exits in the original order: stop loss, trailing stop, rotation (sell if no longer in the top 6).
+exits:
+  - block: "hard_stop"       # sell if price <= entry * (1 - 0.15)
+    params:
+      sl_pct: 0.15
+  - block: "trailing_stop"   # sell if price <= highest price since entry * (1 - 0.20)
+    params:
+      trail_pct: 0.20
+  - block: "rank_rotation"   # sell if rank > 6
+    params:
+      rank_exit: 6
+
+# Costs are ZERO on purpose (user decision), so results are optimistic.
+# Each value is a FRACTION of traded value, charged on BOTH the buy and the sell
+# (a value of 0.001 would mean 0.1%; that is only an illustration of the unit, not advice).
+# Fill these in from your broker's contract note before trusting the numbers.
+# Thinly traded ETFs can have a wide gap between bid and ask, so slippage_pct matters most here.
+costs:
+  brokerage_pct: 0.0   # broker commission per side
+  stt_pct: 0.0         # securities transaction tax (check the rate that applies to ETFs)
+  slippage_pct: 0.0    # price impact / bid-ask gap / difference between expected and actual fill
+  other_pct: 0.0       # exchange charges, SEBI fee, stamp duty, GST on fees, depository charges
+
+cash_rate: 0.05        # 5% a year on idle cash (liquid-fund proxy)
+
+# Backtest window from the prompt.
+start_date: "2021-01-01"
+end_date: "2026-08-31"

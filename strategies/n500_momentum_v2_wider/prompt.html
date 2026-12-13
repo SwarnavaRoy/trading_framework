@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N500 Momentum V2 - Wider — Master Prompt</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0D1B2A;
+    color: #D0D8E4;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 32px 24px;
+  }
+  .page { max-width: 960px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    border-top: 4px solid #F5A623;
+    padding-top: 20px;
+    margin-bottom: 32px;
+  }
+  .header h1 {
+    font-size: 26px;
+    color: #F5A623;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .header p {
+    color: #8A9BB0;
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  /* Copy button */
+  .copy-wrap {
+    margin-bottom: 28px;
+  }
+  .copy-btn {
+    background: #F5A623;
+    color: #0D1B2A;
+    border: none;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+  .copy-btn:hover { background: #e09410; }
+  .copy-note { color: #8A9BB0; font-size: 12px; margin-top: 8px; }
+
+  /* Section headings */
+  h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #F5A623;
+    margin: 28px 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #1E3148;
+  }
+
+  /* Prompt box */
+  .prompt-box {
+    background: #0A1520;
+    border: 1px solid #1E3A5F;
+    border-radius: 6px;
+    padding: 24px 28px;
+    white-space: pre-wrap;
+    font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #C8D8E8;
+    overflow-x: auto;
+  }
+
+  /* Highlight elements inside prompt */
+  .prompt-box .h-amber  { color: #F5A623; font-weight: 700; }
+  .prompt-box .h-green  { color: #4ADE80; }
+  .prompt-box .h-divider { color: #2E5077; }
+
+  /* Hidden textarea for copy */
+  #raw-text { position: absolute; left: -9999px; top: 0; }
+
+  /* Footer */
+  .footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid #1E3148;
+    color: #4A6080;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>N500 Momentum V2 - Wider — Master Prompt</h1>
+    <p>Paste this entire prompt into any new Claude conversation to generate N500_Momentum_V2.py</p>
+  </div>
+
+  <div class="copy-wrap">
+    <button class="copy-btn" onclick="copyPrompt()">&#x2398; Copy Full Prompt</button>
+    <p class="copy-note">Copies the complete plain-text prompt to your clipboard — ready to paste into Claude.</p>
+  </div>
+
+  <h2>Full Prompt Text</h2>
+
+  <div class="prompt-box" id="prompt-display">
+<span class="h-amber">═════════════════════════════════════════════════════════════════════════════
+MASTER PROMPT — N500 Momentum V2 - Wider
+Paste this entire prompt into a new Claude conversation to get the full script.
+═════════════════════════════════════════════════════════════════════════════</span>
+
+Write a complete Python backtest script with the following exact specifications.
+Do not change any rules, parameters, or logic — implement exactly as described.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FILE NAME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+N500_Momentum_V2.py
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+VERSION IN THIS PROMPT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+This prompt builds V2 - Wider of the Nifty 500 stock momentum strategy.
+There are three versions; this prompt implements ONLY the one marked &gt;&gt;&gt;.
+
+Parameter              V1 - Base        V2 - Wider       V3 - Regime
+─────────────────────  ───────────────  ───────────────  ─────────────────────────
+Holdings (N)           6 stocks         15 stocks        15 stocks
+Exit rank threshold    Rank &gt; 6 = sell  Rank &gt; 30 = sell Rank &gt; 30 = sell
+Momentum score         1M*15%+3M*40%+6M*30%+12M*15%  (same in all versions)
+52W high filter        Within 20% of 52W high         (same in all versions)
+Monthly RSI filter     RSI(14) 50 to 70               (same in all versions)
+200 DMA (stock)        Price &gt; 200-day MA             (same in all versions)
+Regime filter          None             None             N500 &gt; 200DMA (bear = exit + skip)
+SL / Trail stop        15% SL | 20% Trail             (same in all versions)
+
+&gt;&gt;&gt; This prompt = V2 - Wider: Hold 15, sell if rank &gt; 30, no regime filter.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+USER INPUTS (variables at the top of the script — easy to change)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+START_DATE      = &quot;2021-11-01&quot;    # backtest start date (YYYY-MM-DD)
+END_DATE        = &quot;2026-11-30&quot;    # backtest end date   (YYYY-MM-DD)
+INITIAL_CAPITAL = 1_000_000      # starting capital in INR (₹10 lakh default)
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT DIRECTORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+OUTPUT_DIR = Path(__file__).parent / &quot;N500_Momentum_V2_Output&quot;
+# Saves in a folder called N500_Momentum_V2_Output next to the script file.
+# Works on Windows, Mac, and Linux — no hardcoded drive letter or path.
+# Folder is created automatically if it does not exist.
+
+Use this at the top of the script:
+  from pathlib import Path
+  OUTPUT_DIR = Path(__file__).parent / &quot;N500_Momentum_V2_Output&quot;
+  OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SKIP LOGIC (check before building or running)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Add this logic at the very top of the script, before any data download:
+
+  EXCEL_PATH = OUTPUT_DIR / &quot;N500_Momentum_V2_Results.xlsx&quot;
+  HTML_PATH  = OUTPUT_DIR / &quot;N500_Momentum_V2_Report.html&quot;
+
+  # If BOTH output files already exist in OUTPUT_DIR, skip running the backtest:
+  #   - Print: &quot;Outputs already exist. Skipping backtest.&quot;
+  #   - Print the full paths of the Excel and HTML files.
+  #   - Open the HTML file in the default browser: webbrowser.open(str(HTML_PATH))
+  #   - Exit immediately: sys.exit(0)
+  # Only run the full backtest if the output files are NOT both present.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CLAUDE RESPONSE FORMAT (print this status in your chat response)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+After completing each action, print a point-by-point status in your chat
+response using this exact format:
+
+SCENARIO A — First time (no script, no outputs exist):
+
+  N500 Momentum V2 - Wider
+  ────────────────────────────────
+  [1] Skip check         → outputs not found — proceeding
+  [2] Writing script     → N500_Momentum_V2.py ✓
+  [3] Auto-install       → yfinance ✓  pandas ✓  numpy ✓  openpyxl ✓  plotly ✓  requests ✓
+  [4] Universe           → Nifty 500 list downloaded from NSE (N symbols) ✓
+  [5] Running backtest   → downloading N stocks... done
+  [6] Backtest loop      → N months processed ✓
+  [7] Metrics computed   → CAGR X% | MaxDD X% | Sharpe X.XX
+  [8] Excel saved        → N500_Momentum_V2_Results.xlsx ✓
+  [9] HTML saved         → N500_Momentum_V2_Report.html ✓
+  [10] Opening browser   → report launched ✓
+
+SCENARIO B — Second time (script exists AND both outputs already exist):
+
+  N500 Momentum V2 - Wider
+  ────────────────────────────────
+  [1] Skip check         → both outputs found — skipping backtest
+  [2] Script             → N500_Momentum_V2.py already exists ✓
+  [3] Outputs            → N500_Momentum_V2_Results.xlsx already exists ✓
+                           N500_Momentum_V2_Report.html already exists ✓
+  [4] Opening browser    → report launched ✓
+
+Fill in the actual numbers (symbols, months, CAGR, MaxDD, Sharpe) from the run.
+Do not skip any step line — show all steps even if a step was a no-op.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+UNIVERSE — NIFTY 500 CONSTITUENTS (downloaded at run time)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+The stock universe is the current Nifty 500 constituent list published by NSE.
+
+  NSE_URL = &quot;https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv&quot;
+
+Rules:
+- Download the CSV with the `requests` library and a browser-like User-Agent header
+  (NSE blocks requests without one). Timeout 30 s, up to 3 retries.
+- CSV columns: Company Name, Industry, Symbol, Series, ISIN Code.
+- Save the downloaded file as OUTPUT_DIR / &quot;Nifty500_Constituents.csv&quot; (local cache).
+- If the download fails, fall back to the cached CSV if it exists (print a warning
+  that the cached list is being used). If there is no cache either, print a clear
+  error (&quot;Could not download the Nifty 500 list from NSE and no cached copy exists&quot;)
+  and sys.exit(1).
+- yfinance symbol = Symbol + &quot;.NS&quot;  (e.g. RELIANCE -&gt; RELIANCE.NS, M&amp;M -&gt; M&amp;M.NS)
+- Category label for each stock = the &quot;Industry&quot; column from the CSV.
+- Strip whitespace from all symbols; drop duplicate symbols.
+- SURVIVORSHIP BIAS: NSE publishes only TODAY&#x27;s constituents, so stocks removed from
+  the index since the start date are missing. Print this warning to the console and
+  show it as a note in the HTML report (Section 10).
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DATA SOURCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Use yfinance ONLY for prices. Download daily data for all Nifty 500 stocks and the
+Nifty 500 index.
+- Stock data : use the &quot;Close&quot; column (auto-adjusted for splits by yfinance)
+- Index BM   : &quot;^CRSLDX&quot; for Nifty 500 (buy-and-hold benchmark)
+- Download in batches of 50 tickers per yf.download() call (threads=True,
+  progress=False) and concatenate the Close columns. If a batch fails, retry once,
+  then skip it with a console warning — never crash.
+- Data window: download from (START_DATE minus 1000 calendar days) to END_DATE.
+  The long window is needed because the MONTHLY RSI(14) requires at least 15
+  completed month-end closes, plus the 252-trading-day lookback and 200-DMA.
+- Drop any stock that has fewer than 262 trading-day rows in the download
+  (insufficient history for the 12M lookback) — exclude it permanently
+- Symbols that return no data (delisted / renamed) are skipped with a console warning
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STRATEGY PARAMETERS (hardcoded — do not make these user-changeable)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+N_HOLD        = 15          # maximum number of stocks held
+RANK_EXIT     = 30          # sell a held stock if its momentum rank is &gt; 30
+LB            = [21, 63, 126, 252]           # lookback windows in trading days
+WEIGHTS       = [0.15, 0.40, 0.30, 0.15]    # 1M, 3M, 6M, 12M weights
+DMA_PERIOD    = 200       # 200-day moving average entry gate (stock)
+HIGH_LOOKBACK = 252       # trading days for the 52-week high
+HIGH_PCT      = 0.20      # stock must be within 20% of its 52-week high
+RSI_PERIOD    = 14        # monthly RSI period
+RSI_MIN       = 50        # monthly RSI lower bound (inclusive)
+RSI_MAX       = 70        # monthly RSI upper bound (inclusive)
+MIN_HISTORY   = 262       # minimum trading days needed (252 + 10 buffer)
+SL_PCT        = 0.15      # hard stop loss: sell if price &lt;= entry * 0.85
+TRAIL_PCT     = 0.20      # trail stop: sell if price &lt;= peak * 0.80
+LIQUID_RATE   = 0.05      # 5% p.a. on uninvested cash (liquid fund proxy)
+REGIME_ON     = False      # no regime filter in this version
+REGIME_DMA    = 200       # Nifty 500 moving average period for the regime filter
+BENCHMARK_SYM = &quot;^CRSLDX&quot; # Nifty 500 Index
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MOMENTUM SCORE FORMULA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Score = ret_1m*0.15 + ret_3m*0.40 + ret_6m*0.30 + ret_12m*0.15
+
+Where:
+  ret_1m  = (Close[today] - Close[21 td ago])  / Close[21 td ago]  * 100
+  ret_3m  = (Close[today] - Close[63 td ago])  / Close[63 td ago]  * 100
+  ret_6m  = (Close[today] - Close[126 td ago]) / Close[126 td ago] * 100
+  ret_12m = (Close[today] - Close[252 td ago]) / Close[252 td ago] * 100
+
+td = trading days (use positional indexing on the stock&#x27;s own non-NaN close history up
+to the rebalance date, i.e. iloc[-22], iloc[-64], iloc[-127], iloc[-253] — not calendar days)
+Exclude any stock that does not have at least MIN_HISTORY rows available on that date.
+Higher score = stronger momentum = ranked higher.
+RANK = 1-based position of the stock when ALL scored stocks are sorted by score
+descending (rank 1 = highest score). Ties broken by symbol alphabetically.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ENTRY FILTERS (apply to NEW ENTRIES only — never used as exit triggers)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+A stock may be bought only if it passes ALL THREE filters on the rebalance date:
+
+FILTER 1 — 52-WEEK HIGH:
+  high_52w = max(Close over the last HIGH_LOOKBACK (252) trading days, including today)
+  PASS if current_price &gt;= high_52w * (1 - HIGH_PCT)     (within 20% of 52W high)
+
+FILTER 2 — MONTHLY RSI(14):
+  - Build month-end closes from the stock&#x27;s daily Close: the LAST close of each
+    calendar month, using COMPLETED months only (exclude the month that contains the
+    rebalance date, because the rebalance happens on that month&#x27;s first trading day).
+  - Need at least RSI_PERIOD + 1 = 15 month-end closes, otherwise the stock FAILS.
+  - RSI uses Wilder smoothing:
+      delta = diff of month-end closes
+      gain = delta clipped at 0 ; loss = -delta clipped at 0
+      avg_gain / avg_loss = ewm(alpha = 1/RSI_PERIOD, adjust=False).mean()
+      RS = avg_gain / avg_loss ; RSI = 100 - 100/(1+RS)
+      (if avg_loss == 0 then RSI = 100)
+  - Use the RSI value of the LAST completed month.
+  - PASS if RSI_MIN &lt;= RSI &lt;= RSI_MAX  (50 to 70 inclusive)
+
+FILTER 3 — 200 DMA (stock):
+  dma_200 = mean(Close[-DMA_PERIOD:])  — last 200 available trading days, not a
+  calendar window
+  PASS if current_price &gt; dma_200
+
+The filters decide ENTRY only. A held stock is NOT sold merely because it later fails
+a filter; only the exit rules in the rebalancing sequence can sell it.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REGIME FILTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+NONE in this version. Do NOT implement any market-regime logic.
+The Nifty 500 index is used only as a buy-and-hold comparison benchmark.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REBALANCING SCHEDULE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Rebalance on the FIRST TRADING DAY of each calendar month within [START_DATE, END_DATE].
+&quot;First trading day&quot; = first date in the price data for that month.
+All decisions (scoring, exits, entries) use the CLOSING PRICE on that rebalance date.
+No intra-month action — everything happens only on rebalance dates (stop losses and
+trailing stops are also checked ONLY on rebalance dates).
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FULL REBALANCING SEQUENCE (run in this exact order every rebalance date)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Run in this exact order every rebalance date:
+
+Step 1 : Accrue liquid interest on idle cash since last rebalance date
+           interest = cash * LIQUID_RATE / 365 * calendar_days_since_last_rebal
+
+Step 2 : Mark all held positions to market (update current_price for each,
+         forward-filled price if the stock has no row on that date)
+
+Step 3 : Update peak for each position
+           if current_price &gt; peak: peak = current_price  (ratchet — never decreases)
+
+Step 4 : Compute momentum score for all stocks that have enough history, and compute
+         the three entry-filter results (52W high, monthly RSI, 200 DMA) for each
+
+Step 5 : Rank all scored stocks descending by score (rank 1 = best)
+
+Step 6 : Loop through all currently held stocks — check exits in priority order:
+           EXIT 1 (Hard SL):  current_price &lt;= entry_price * (1 - SL_PCT)  → SELL
+           EXIT 2 (Trail):    current_price &lt;= peak_price  * (1 - TRAIL_PCT) → SELL
+           EXIT 3 (Rotation): stock rank &gt; RANK_EXIT (or stock not in the ranking) → SELL
+           If none fire → HOLD
+           Add sell proceeds to cash.
+
+Step 7 : Entries — fill empty slots with the highest-ranked stocks that pass all filters
+           Compute total_portfolio_value = sum(qty * current_price for all held) + cash
+           (AFTER exits, BEFORE entries) and fix allocation once:
+             allocation = total_portfolio_value / N_HOLD
+           Build the candidate list: stocks with rank &lt;= RANK_EXIT, NOT currently held,
+           that have a REAL (non-forward-filled) close on this date, in rank order.
+           Walk down the candidate list. For each candidate:
+             - if len(held) &gt;= N_HOLD → stop
+             - if it fails ANY of the three entry filters → skip it, try the next candidate
+             - else BUY: qty = floor(allocation / current_price)   ← whole units only
+                          cost = qty * current_price
+                          if qty &gt;= 1 and cost &lt;= cash: deduct cost from cash, record entry
+           Slots that cannot be filled (not enough candidates pass) stay in cash.
+
+Step 8 : Record portfolio snapshot for this month
+           total_portfolio_value = sum(qty * current_price for all held) + cash
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+POSITION SIZING RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+- Equal weight: 1/N_HOLD (1/15) of total portfolio value per new entry
+- Qty = floor(allocation / entry_price)  — always whole units, no fractions
+- Residual cash from rounding stays in cash (earns liquid rate)
+- Existing positions are NOT rebalanced to maintain exact 1/15
+  (only new entries are sized at 1/15; existing holdings drift naturally)
+- A stock is bought only if its rank is &lt;= RANK_EXIT (30) so the strategy never buys
+  a stock it would sell at the next rebalance on rank alone
+- If fewer than N_HOLD candidates pass the filters, the unfilled slots stay in cash
+- No brokerage, taxes or slippage are modelled (same as the ETF momentum backtest)
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TRADE RECORD — track this for every trade
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+For each closed trade record:
+  trade_id, symbol, category (Industry), entry_date, exit_date,
+  entry_price, exit_price, qty,
+  cost (entry_price * qty), proceeds (exit_price * qty),
+  pnl_inr (proceeds - cost), pnl_pct ((exit_price/entry_price - 1)*100),
+  hold_days (calendar days from entry to exit),
+  peak_price (highest price seen during hold),
+  exit_reason (&quot;SL&quot; / &quot;Trail&quot; / &quot;Rotation&quot;),
+  momentum_score_at_entry, rank_at_entry
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PERFORMANCE METRICS TO COMPUTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+From the DAILY equity series (CAGR, MaxDD, Calmar) and the monthly portfolio
+value series (Sharpe, Sortino, Volatility, WinRate):
+  CAGR%          = ((final_value / initial_capital) ^ (1 / years)) - 1) * 100
+                   (years = calendar days between first and last daily date / 365.25)
+  MaxDD%         = max peak-to-trough drawdown of the DAILY equity series * 100
+  Sharpe         = (avg_monthly_return - Rf/12) / std_monthly_return * sqrt(12)
+                   [Rf = 6% p.a. = 0.5% per month]
+  Sortino        = (avg_monthly_return * 12 - Rf) / (downside_std * sqrt(12))
+                   [downside_std = std of negative monthly returns only]
+  Calmar         = CAGR% / abs(MaxDD%)
+  Volatility%    = std_monthly_return * sqrt(12) * 100
+  WinRate_M%     = % of rebalance months with positive return
+  BM_CAGR%       = Nifty 500 buy-and-hold CAGR for same period
+  Alpha%         = CAGR% - BM_CAGR%
+  Final_Value    = ending portfolio value in INR
+  N_Trades       = total closed trades
+  Trade_WR%      = % of closed trades with pnl_inr &gt; 0
+  Avg_Hold_Days  = average calendar days per closed trade
+  Avg_PnL%       = average pnl_pct across all closed trades
+  Best_Trade%    = highest pnl_pct among all closed trades
+  Worst_Trade%   = lowest pnl_pct among all closed trades
+  Avg_N_Held     = average number of stocks held across rebalance dates
+  Exit_SL        = count of trades exited via Hard SL
+  Exit_Trail     = count of trades exited via Trail stop
+  Exit_Rotation  = count of trades exited via Rotation
+
+Year-by-year annual returns: for each calendar year in the backtest.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT 1 — EXCEL FILE: N500_Momentum_V2_Results.xlsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Sheet 1 — &quot;Summary&quot;
+  All performance metrics listed above (metric name | value), one per row.
+  Year-by-year returns included at the bottom.
+
+Sheet 2 — &quot;Monthly_Portfolio&quot;
+  One row per rebalance date:
+  rebal_date, month_label, portfolio_value, cash, n_held,
+  monthly_return%, cumulative_return%, drawdown%,
+  holdings (comma-separated symbols), exits (comma-sep), entries (comma-sep)
+
+Sheet 3 — &quot;Closed_Trades&quot;
+  All fields from the TRADE RECORD section above, sorted by exit_date.
+  Color-code: green rows = pnl_inr &gt; 0, red rows = pnl_inr &lt;= 0
+
+Sheet 4 — &quot;Open_Positions&quot;
+  All positions still open at END_DATE with:
+  symbol, category, entry_date, entry_price, current_price (last available),
+  qty, cost, current_value, unrealised_pnl_inr, unrealised_pnl%, hold_days
+
+Sheet 5 — &quot;Momentum_Scores&quot;
+  One row per (rebal_date, symbol) for the stocks that were SCORED that month, with:
+  rebal_date, symbol, category, rank, score, near_52w_high (1/0), rsi_monthly (value),
+  rsi_ok (1/0), above_200dma (1/0), passes_all_filters (1/0),
+  in_target_rank (rank &lt;= RANK_EXIT, 1/0), is_held (1/0 at end of rebalance)
+
+Sheet 6 — &quot;Universe&quot;
+  One row per Nifty 500 symbol: symbol, yf_symbol, category, status
+  (status = &quot;Loaded&quot; / &quot;Dropped - insufficient history&quot; / &quot;Dropped - no data&quot;)
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT 2 — HTML FILE: N500_Momentum_V2_Report.html
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Single self-contained HTML file (all charts inline — NO external CDN scripts).
+Use plotly.offline.plot for all charts. For the FIRST figure call use
+include_plotlyjs=True (bundles ~3.5 MB of JS inline — works offline, no CDN).
+For every subsequent figure call use include_plotlyjs=False.
+Do NOT add &lt;script src=&quot;https://cdn.plot.ly/...&quot;&gt; to the HTML head.
+Dark background theme throughout (background #0D1B2A, text white/light gray).
+
+Include the following sections in order:
+
+  SECTION 1 — HEADER
+    Title: &quot;N500 Momentum V2 - Wider — Backtest Report&quot;
+    Subtitle: date range + initial capital + universe size (number of stocks loaded)
+              + &quot;Hold 15, exit rank &gt; 30&quot;
+
+  SECTION 2 — KPI CARDS (top row)
+    Show as large cards: CAGR%, MaxDD%, Sharpe, Sortino, Calmar,
+    Trade WR%, Alpha%, Final Value ₹
+
+  SECTION 3 — PORTFOLIO VALUE CURVE (DAILY)
+    Line chart: portfolio value over time vs Nifty 500 buy-and-hold
+    (both normalised to 100 at start for comparison)
+    X-axis = DAILY trading dates (computed from daily equity series below)
+    Y-axis = normalised value
+    Two lines: &quot;N500 Momentum V2&quot; (amber) and &quot;Nifty 500 B&amp;H&quot; (gray dashed)
+
+  SECTION 4 — DRAWDOWN CURVE (DAILY)
+    Area chart: portfolio drawdown % over time (always negative or zero)
+    MUST use the daily equity series — NOT monthly snapshots.
+    Fill below the 0 line. Show max drawdown as a horizontal dashed line.
+
+  SECTION 5 — MONTHLY RETURNS HEATMAP
+    Grid: rows = years, columns = Jan–Dec
+    Cell value = monthly return % for that month
+    Color: green shades for positive, red shades for negative, gray = no data
+    Show the value inside each cell.
+
+  SECTION 6 — ANNUAL RETURNS BAR CHART
+    Bar chart: year on X-axis, annual return % on Y-axis
+    Green bars for positive years, red for negative.
+
+  SECTION 7 — TRADE ANALYSIS (2x2 subplot grid)
+    A: PnL distribution histogram (green = profit trades, red = loss trades)
+    B: Hold duration histogram (hold_days buckets)
+    C: Exit reason pie chart (SL / Trail / Rotation)
+    D: Win rate % by category (Industry) — show only the top 15 categories by trade count
+
+  SECTION 8 — FULL CLOSED TRADES TABLE
+    Static HTML table in a scrollable container with a sticky header.
+    Rows colored green (profit) / red (loss), newest exit first.
+    Include: Trade#, Symbol, Category, Entry Date, Exit Date,
+    Entry ₹, Exit ₹, Qty, Cost ₹, Proceeds ₹, PnL ₹, PnL%, Hold Days,
+    Peak ₹, Exit Reason
+
+  SECTION 9 — OPEN POSITIONS TABLE
+    Current holdings as of END_DATE with unrealised PnL.
+
+  SECTION 10 — STRATEGY RULES, VERSION COMPARISON AND NOTES
+    a) Table of all parameters used in this run.
+    b) The V1 / V2 / V3 rules-comparison table from the &quot;VERSION IN THIS PROMPT&quot;
+       section above, with the V2 column highlighted in amber.
+    c) Notes box: survivorship bias (only current Nifty 500 constituents),
+       no transaction costs / taxes / slippage, signals and fills both use the
+       same-day close, stops and exits are checked only on rebalance dates.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LIBRARIES ALLOWED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+  yfinance, pandas, numpy, math, openpyxl, plotly, requests, io, datetime, pathlib, warnings
+
+AUTO-INSTALL: Add this block at the very top of the script (before all other imports)
+so missing libraries are installed automatically on a fresh machine:
+
+  import subprocess, sys
+
+  def _ensure(pkg, import_as=None):
+      try:
+          __import__(import_as or pkg)
+      except ImportError:
+          print(f&quot;Installing {pkg}...&quot;)
+          subprocess.check_call([sys.executable, &quot;-m&quot;, &quot;pip&quot;, &quot;install&quot;, pkg, &quot;--quiet&quot;])
+
+  for _p, _i in [(&quot;yfinance&quot;,&quot;yfinance&quot;),(&quot;pandas&quot;,&quot;pandas&quot;),(&quot;numpy&quot;,&quot;numpy&quot;),
+                  (&quot;openpyxl&quot;,&quot;openpyxl&quot;),(&quot;plotly&quot;,&quot;plotly&quot;),(&quot;requests&quot;,&quot;requests&quot;)]:
+      _ensure(_p, _i)
+
+No other external dependencies. Script must run with a single:
+  python N500_Momentum_V2.py
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PRINT TO CONSOLE WHEN SCRIPT RUNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+  - &quot;Downloading Nifty 500 constituent list from NSE...&quot; then &quot;N symbols in universe&quot;
+  - The survivorship-bias warning
+  - &quot;Downloading data for N stocks and Benchmark (^CRSLDX)...&quot;
+  - &quot;N stocks loaded, M dropped (insufficient history / no data)&quot;
+  - Progress per rebalance date:
+      &quot;2023-04-03 | Held: 15 | Cash: ₹X | Portfolio: ₹Y&quot;
+  - Final summary block with all key metrics
+  - &quot;Saved: N500_Momentum_V2_Results.xlsx&quot;
+  - &quot;Saved: N500_Momentum_V2_Report.html&quot;
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IMPORTANT IMPLEMENTATION NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+1. Use Close prices only (not Adj Close) — yfinance auto-adjusts for splits
+2. For the 200 DMA: use the last DMA_PERIOD available trading days of Close,
+   not a calendar-day window
+3. Lookback returns use positional indexing: iloc[-LB-1] on the stock&#x27;s non-NaN
+   close history up to the rebalance date — not date arithmetic
+4. Stocks with no data row on a rebalance date: use the most recent available price
+   for marking to market (forward-fill gaps, but never look ahead). A stock may only
+   be BOUGHT if it has a real close on that rebalance date.
+5. Handle yfinance MultiIndex columns gracefully (flatten if needed). A single-ticker
+   batch returns flat columns — handle that case too.
+6. Benchmark (Nifty 500 ^CRSLDX): use for comparison only — it is never traded
+7. All monetary values in INR — use ₹ symbol in output
+8. Trade IDs should be sequential integers starting from 1
+9. Skip stocks with no yfinance data silently except for a console warning
+   (newly listed, delisted or renamed symbols are common in a 500-stock universe)
+10. Use warnings.filterwarnings(&quot;ignore&quot;) at the top
+11. WINDOWS UTF-8 FIX — add this immediately after &quot;import sys&quot;, before any print:
+      if hasattr(sys.stdout, &#x27;reconfigure&#x27;):
+          sys.stdout.reconfigure(encoding=&#x27;utf-8&#x27;, errors=&#x27;replace&#x27;)
+    Without this, printing ₹ crashes on Windows (cp1252 codec error).
+12. SELF-CONTAINED HTML — do NOT use CDN script tags. Instead:
+      _first_fig = [True]
+      def fig_to_div(fig):
+          if _first_fig[0]:
+              _first_fig[0] = False
+              return pyo.plot(fig, include_plotlyjs=True, output_type=&quot;div&quot;)
+          return pyo.plot(fig, include_plotlyjs=False, output_type=&quot;div&quot;)
+    This bundles Plotly JS inline in the first figure div. All subsequent
+    figures reuse it.
+13. DAILY EQUITY CURVE — after the backtest loop, compute daily portfolio values:
+    a) Save port_state = {symbol: qty} in each monthly_records entry
+    b) After the loop, iterate each monthly segment (rebalance date up to the day
+       before the next one) and use forward-filled closes:
+         held_val += qty * price_on_that_day
+       (holdings fixed between rebalance dates, cash constant between rebalances)
+    c) Use daily_df[&quot;dd_pct&quot;] for Section 4 (DD curve) — smooth curves that capture
+       intra-month drawdowns, not just month-end snapshots
+    d) Use daily_df for Section 3 (equity curve) vs daily benchmark
+14. PIE CHART IN SUBPLOT — go.Pie() cannot go into a default &quot;xy&quot; subplot.
+    In make_subplots(), declare specs for the Pie position as &quot;domain&quot;:
+      specs=[[{&quot;type&quot;:&quot;xy&quot;},{&quot;type&quot;:&quot;xy&quot;}],[{&quot;type&quot;:&quot;domain&quot;},{&quot;type&quot;:&quot;xy&quot;}]]
+15. Max drawdown in the DD chart annotation: use the daily min (max_dd_daily),
+    not the monthly min
+16. PERFORMANCE — 500 stocks x ~60 rebalances: pre-compute each stock&#x27;s non-NaN close
+    Series once, and pre-compute month-end closes per stock once (resample to month-end)
+    instead of rebuilding them inside the rebalance loop. Avoid per-cell .loc in tight
+    loops where a pre-built numpy lookup will do. Target runtime: a few minutes after
+    the download.
+17. The 52-week-high, monthly-RSI and 200-DMA filters are ENTRY filters only — do not
+    use them to trigger exits
+
+<span class="h-amber">═════════════════════════════════════════════════════════════════════════════
+END OF PROMPT
+═════════════════════════════════════════════════════════════════════════════</span>
+  </div>
+
+  <!-- Plain text for clipboard copy -->
+  <textarea id="raw-text">═════════════════════════════════════════════════════════════════════════════
+MASTER PROMPT — N500 Momentum V2 - Wider
+Paste this entire prompt into a new Claude conversation to get the full script.
+═════════════════════════════════════════════════════════════════════════════
+
+Write a complete Python backtest script with the following exact specifications.
+Do not change any rules, parameters, or logic — implement exactly as described.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FILE NAME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+N500_Momentum_V2.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+VERSION IN THIS PROMPT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This prompt builds V2 - Wider of the Nifty 500 stock momentum strategy.
+There are three versions; this prompt implements ONLY the one marked &gt;&gt;&gt;.
+
+Parameter              V1 - Base        V2 - Wider       V3 - Regime
+─────────────────────  ───────────────  ───────────────  ─────────────────────────
+Holdings (N)           6 stocks         15 stocks        15 stocks
+Exit rank threshold    Rank &gt; 6 = sell  Rank &gt; 30 = sell Rank &gt; 30 = sell
+Momentum score         1M*15%+3M*40%+6M*30%+12M*15%  (same in all versions)
+52W high filter        Within 20% of 52W high         (same in all versions)
+Monthly RSI filter     RSI(14) 50 to 70               (same in all versions)
+200 DMA (stock)        Price &gt; 200-day MA             (same in all versions)
+Regime filter          None             None             N500 &gt; 200DMA (bear = exit + skip)
+SL / Trail stop        15% SL | 20% Trail             (same in all versions)
+
+&gt;&gt;&gt; This prompt = V2 - Wider: Hold 15, sell if rank &gt; 30, no regime filter.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+USER INPUTS (variables at the top of the script — easy to change)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+START_DATE      = &quot;2021-11-01&quot;    # backtest start date (YYYY-MM-DD)
+END_DATE        = &quot;2026-11-30&quot;    # backtest end date   (YYYY-MM-DD)
+INITIAL_CAPITAL = 1_000_000      # starting capital in INR (₹10 lakh default)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT DIRECTORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OUTPUT_DIR = Path(__file__).parent / &quot;N500_Momentum_V2_Output&quot;
+# Saves in a folder called N500_Momentum_V2_Output next to the script file.
+# Works on Windows, Mac, and Linux — no hardcoded drive letter or path.
+# Folder is created automatically if it does not exist.
+
+Use this at the top of the script:
+  from pathlib import Path
+  OUTPUT_DIR = Path(__file__).parent / &quot;N500_Momentum_V2_Output&quot;
+  OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SKIP LOGIC (check before building or running)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Add this logic at the very top of the script, before any data download:
+
+  EXCEL_PATH = OUTPUT_DIR / &quot;N500_Momentum_V2_Results.xlsx&quot;
+  HTML_PATH  = OUTPUT_DIR / &quot;N500_Momentum_V2_Report.html&quot;
+
+  # If BOTH output files already exist in OUTPUT_DIR, skip running the backtest:
+  #   - Print: &quot;Outputs already exist. Skipping backtest.&quot;
+  #   - Print the full paths of the Excel and HTML files.
+  #   - Open the HTML file in the default browser: webbrowser.open(str(HTML_PATH))
+  #   - Exit immediately: sys.exit(0)
+  # Only run the full backtest if the output files are NOT both present.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CLAUDE RESPONSE FORMAT (print this status in your chat response)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+After completing each action, print a point-by-point status in your chat
+response using this exact format:
+
+SCENARIO A — First time (no script, no outputs exist):
+
+  N500 Momentum V2 - Wider
+  ────────────────────────────────
+  [1] Skip check         → outputs not found — proceeding
+  [2] Writing script     → N500_Momentum_V2.py ✓
+  [3] Auto-install       → yfinance ✓  pandas ✓  numpy ✓  openpyxl ✓  plotly ✓  requests ✓
+  [4] Universe           → Nifty 500 list downloaded from NSE (N symbols) ✓
+  [5] Running backtest   → downloading N stocks... done
+  [6] Backtest loop      → N months processed ✓
+  [7] Metrics computed   → CAGR X% | MaxDD X% | Sharpe X.XX
+  [8] Excel saved        → N500_Momentum_V2_Results.xlsx ✓
+  [9] HTML saved         → N500_Momentum_V2_Report.html ✓
+  [10] Opening browser   → report launched ✓
+
+SCENARIO B — Second time (script exists AND both outputs already exist):
+
+  N500 Momentum V2 - Wider
+  ────────────────────────────────
+  [1] Skip check         → both outputs found — skipping backtest
+  [2] Script             → N500_Momentum_V2.py already exists ✓
+  [3] Outputs            → N500_Momentum_V2_Results.xlsx already exists ✓
+                           N500_Momentum_V2_Report.html already exists ✓
+  [4] Opening browser    → report launched ✓
+
+Fill in the actual numbers (symbols, months, CAGR, MaxDD, Sharpe) from the run.
+Do not skip any step line — show all steps even if a step was a no-op.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+UNIVERSE — NIFTY 500 CONSTITUENTS (downloaded at run time)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The stock universe is the current Nifty 500 constituent list published by NSE.
+
+  NSE_URL = &quot;https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv&quot;
+
+Rules:
+- Download the CSV with the `requests` library and a browser-like User-Agent header
+  (NSE blocks requests without one). Timeout 30 s, up to 3 retries.
+- CSV columns: Company Name, Industry, Symbol, Series, ISIN Code.
+- Save the downloaded file as OUTPUT_DIR / &quot;Nifty500_Constituents.csv&quot; (local cache).
+- If the download fails, fall back to the cached CSV if it exists (print a warning
+  that the cached list is being used). If there is no cache either, print a clear
+  error (&quot;Could not download the Nifty 500 list from NSE and no cached copy exists&quot;)
+  and sys.exit(1).
+- yfinance symbol = Symbol + &quot;.NS&quot;  (e.g. RELIANCE -&gt; RELIANCE.NS, M&amp;M -&gt; M&amp;M.NS)
+- Category label for each stock = the &quot;Industry&quot; column from the CSV.
+- Strip whitespace from all symbols; drop duplicate symbols.
+- SURVIVORSHIP BIAS: NSE publishes only TODAY&#x27;s constituents, so stocks removed from
+  the index since the start date are missing. Print this warning to the console and
+  show it as a note in the HTML report (Section 10).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DATA SOURCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Use yfinance ONLY for prices. Download daily data for all Nifty 500 stocks and the
+Nifty 500 index.
+- Stock data : use the &quot;Close&quot; column (auto-adjusted for splits by yfinance)
+- Index BM   : &quot;^CRSLDX&quot; for Nifty 500 (buy-and-hold benchmark)
+- Download in batches of 50 tickers per yf.download() call (threads=True,
+  progress=False) and concatenate the Close columns. If a batch fails, retry once,
+  then skip it with a console warning — never crash.
+- Data window: download from (START_DATE minus 1000 calendar days) to END_DATE.
+  The long window is needed because the MONTHLY RSI(14) requires at least 15
+  completed month-end closes, plus the 252-trading-day lookback and 200-DMA.
+- Drop any stock that has fewer than 262 trading-day rows in the download
+  (insufficient history for the 12M lookback) — exclude it permanently
+- Symbols that return no data (delisted / renamed) are skipped with a console warning
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STRATEGY PARAMETERS (hardcoded — do not make these user-changeable)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+N_HOLD        = 15          # maximum number of stocks held
+RANK_EXIT     = 30          # sell a held stock if its momentum rank is &gt; 30
+LB            = [21, 63, 126, 252]           # lookback windows in trading days
+WEIGHTS       = [0.15, 0.40, 0.30, 0.15]    # 1M, 3M, 6M, 12M weights
+DMA_PERIOD    = 200       # 200-day moving average entry gate (stock)
+HIGH_LOOKBACK = 252       # trading days for the 52-week high
+HIGH_PCT      = 0.20      # stock must be within 20% of its 52-week high
+RSI_PERIOD    = 14        # monthly RSI period
+RSI_MIN       = 50        # monthly RSI lower bound (inclusive)
+RSI_MAX       = 70        # monthly RSI upper bound (inclusive)
+MIN_HISTORY   = 262       # minimum trading days needed (252 + 10 buffer)
+SL_PCT        = 0.15      # hard stop loss: sell if price &lt;= entry * 0.85
+TRAIL_PCT     = 0.20      # trail stop: sell if price &lt;= peak * 0.80
+LIQUID_RATE   = 0.05      # 5% p.a. on uninvested cash (liquid fund proxy)
+REGIME_ON     = False      # no regime filter in this version
+REGIME_DMA    = 200       # Nifty 500 moving average period for the regime filter
+BENCHMARK_SYM = &quot;^CRSLDX&quot; # Nifty 500 Index
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MOMENTUM SCORE FORMULA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Score = ret_1m*0.15 + ret_3m*0.40 + ret_6m*0.30 + ret_12m*0.15
+
+Where:
+  ret_1m  = (Close[today] - Close[21 td ago])  / Close[21 td ago]  * 100
+  ret_3m  = (Close[today] - Close[63 td ago])  / Close[63 td ago]  * 100
+  ret_6m  = (Close[today] - Close[126 td ago]) / Close[126 td ago] * 100
+  ret_12m = (Close[today] - Close[252 td ago]) / Close[252 td ago] * 100
+
+td = trading days (use positional indexing on the stock&#x27;s own non-NaN close history up
+to the rebalance date, i.e. iloc[-22], iloc[-64], iloc[-127], iloc[-253] — not calendar days)
+Exclude any stock that does not have at least MIN_HISTORY rows available on that date.
+Higher score = stronger momentum = ranked higher.
+RANK = 1-based position of the stock when ALL scored stocks are sorted by score
+descending (rank 1 = highest score). Ties broken by symbol alphabetically.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ENTRY FILTERS (apply to NEW ENTRIES only — never used as exit triggers)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A stock may be bought only if it passes ALL THREE filters on the rebalance date:
+
+FILTER 1 — 52-WEEK HIGH:
+  high_52w = max(Close over the last HIGH_LOOKBACK (252) trading days, including today)
+  PASS if current_price &gt;= high_52w * (1 - HIGH_PCT)     (within 20% of 52W high)
+
+FILTER 2 — MONTHLY RSI(14):
+  - Build month-end closes from the stock&#x27;s daily Close: the LAST close of each
+    calendar month, using COMPLETED months only (exclude the month that contains the
+    rebalance date, because the rebalance happens on that month&#x27;s first trading day).
+  - Need at least RSI_PERIOD + 1 = 15 month-end closes, otherwise the stock FAILS.
+  - RSI uses Wilder smoothing:
+      delta = diff of month-end closes
+      gain = delta clipped at 0 ; loss = -delta clipped at 0
+      avg_gain / avg_loss = ewm(alpha = 1/RSI_PERIOD, adjust=False).mean()
+      RS = avg_gain / avg_loss ; RSI = 100 - 100/(1+RS)
+      (if avg_loss == 0 then RSI = 100)
+  - Use the RSI value of the LAST completed month.
+  - PASS if RSI_MIN &lt;= RSI &lt;= RSI_MAX  (50 to 70 inclusive)
+
+FILTER 3 — 200 DMA (stock):
+  dma_200 = mean(Close[-DMA_PERIOD:])  — last 200 available trading days, not a
+  calendar window
+  PASS if current_price &gt; dma_200
+
+The filters decide ENTRY only. A held stock is NOT sold merely because it later fails
+a filter; only the exit rules in the rebalancing sequence can sell it.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REGIME FILTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NONE in this version. Do NOT implement any market-regime logic.
+The Nifty 500 index is used only as a buy-and-hold comparison benchmark.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REBALANCING SCHEDULE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Rebalance on the FIRST TRADING DAY of each calendar month within [START_DATE, END_DATE].
+&quot;First trading day&quot; = first date in the price data for that month.
+All decisions (scoring, exits, entries) use the CLOSING PRICE on that rebalance date.
+No intra-month action — everything happens only on rebalance dates (stop losses and
+trailing stops are also checked ONLY on rebalance dates).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FULL REBALANCING SEQUENCE (run in this exact order every rebalance date)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Run in this exact order every rebalance date:
+
+Step 1 : Accrue liquid interest on idle cash since last rebalance date
+           interest = cash * LIQUID_RATE / 365 * calendar_days_since_last_rebal
+
+Step 2 : Mark all held positions to market (update current_price for each,
+         forward-filled price if the stock has no row on that date)
+
+Step 3 : Update peak for each position
+           if current_price &gt; peak: peak = current_price  (ratchet — never decreases)
+
+Step 4 : Compute momentum score for all stocks that have enough history, and compute
+         the three entry-filter results (52W high, monthly RSI, 200 DMA) for each
+
+Step 5 : Rank all scored stocks descending by score (rank 1 = best)
+
+Step 6 : Loop through all currently held stocks — check exits in priority order:
+           EXIT 1 (Hard SL):  current_price &lt;= entry_price * (1 - SL_PCT)  → SELL
+           EXIT 2 (Trail):    current_price &lt;= peak_price  * (1 - TRAIL_PCT) → SELL
+           EXIT 3 (Rotation): stock rank &gt; RANK_EXIT (or stock not in the ranking) → SELL
+           If none fire → HOLD
+           Add sell proceeds to cash.
+
+Step 7 : Entries — fill empty slots with the highest-ranked stocks that pass all filters
+           Compute total_portfolio_value = sum(qty * current_price for all held) + cash
+           (AFTER exits, BEFORE entries) and fix allocation once:
+             allocation = total_portfolio_value / N_HOLD
+           Build the candidate list: stocks with rank &lt;= RANK_EXIT, NOT currently held,
+           that have a REAL (non-forward-filled) close on this date, in rank order.
+           Walk down the candidate list. For each candidate:
+             - if len(held) &gt;= N_HOLD → stop
+             - if it fails ANY of the three entry filters → skip it, try the next candidate
+             - else BUY: qty = floor(allocation / current_price)   ← whole units only
+                          cost = qty * current_price
+                          if qty &gt;= 1 and cost &lt;= cash: deduct cost from cash, record entry
+           Slots that cannot be filled (not enough candidates pass) stay in cash.
+
+Step 8 : Record portfolio snapshot for this month
+           total_portfolio_value = sum(qty * current_price for all held) + cash
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+POSITION SIZING RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- Equal weight: 1/N_HOLD (1/15) of total portfolio value per new entry
+- Qty = floor(allocation / entry_price)  — always whole units, no fractions
+- Residual cash from rounding stays in cash (earns liquid rate)
+- Existing positions are NOT rebalanced to maintain exact 1/15
+  (only new entries are sized at 1/15; existing holdings drift naturally)
+- A stock is bought only if its rank is &lt;= RANK_EXIT (30) so the strategy never buys
+  a stock it would sell at the next rebalance on rank alone
+- If fewer than N_HOLD candidates pass the filters, the unfilled slots stay in cash
+- No brokerage, taxes or slippage are modelled (same as the ETF momentum backtest)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TRADE RECORD — track this for every trade
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For each closed trade record:
+  trade_id, symbol, category (Industry), entry_date, exit_date,
+  entry_price, exit_price, qty,
+  cost (entry_price * qty), proceeds (exit_price * qty),
+  pnl_inr (proceeds - cost), pnl_pct ((exit_price/entry_price - 1)*100),
+  hold_days (calendar days from entry to exit),
+  peak_price (highest price seen during hold),
+  exit_reason (&quot;SL&quot; / &quot;Trail&quot; / &quot;Rotation&quot;),
+  momentum_score_at_entry, rank_at_entry
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PERFORMANCE METRICS TO COMPUTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+From the DAILY equity series (CAGR, MaxDD, Calmar) and the monthly portfolio
+value series (Sharpe, Sortino, Volatility, WinRate):
+  CAGR%          = ((final_value / initial_capital) ^ (1 / years)) - 1) * 100
+                   (years = calendar days between first and last daily date / 365.25)
+  MaxDD%         = max peak-to-trough drawdown of the DAILY equity series * 100
+  Sharpe         = (avg_monthly_return - Rf/12) / std_monthly_return * sqrt(12)
+                   [Rf = 6% p.a. = 0.5% per month]
+  Sortino        = (avg_monthly_return * 12 - Rf) / (downside_std * sqrt(12))
+                   [downside_std = std of negative monthly returns only]
+  Calmar         = CAGR% / abs(MaxDD%)
+  Volatility%    = std_monthly_return * sqrt(12) * 100
+  WinRate_M%     = % of rebalance months with positive return
+  BM_CAGR%       = Nifty 500 buy-and-hold CAGR for same period
+  Alpha%         = CAGR% - BM_CAGR%
+  Final_Value    = ending portfolio value in INR
+  N_Trades       = total closed trades
+  Trade_WR%      = % of closed trades with pnl_inr &gt; 0
+  Avg_Hold_Days  = average calendar days per closed trade
+  Avg_PnL%       = average pnl_pct across all closed trades
+  Best_Trade%    = highest pnl_pct among all closed trades
+  Worst_Trade%   = lowest pnl_pct among all closed trades
+  Avg_N_Held     = average number of stocks held across rebalance dates
+  Exit_SL        = count of trades exited via Hard SL
+  Exit_Trail     = count of trades exited via Trail stop
+  Exit_Rotation  = count of trades exited via Rotation
+
+Year-by-year annual returns: for each calendar year in the backtest.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT 1 — EXCEL FILE: N500_Momentum_V2_Results.xlsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Sheet 1 — &quot;Summary&quot;
+  All performance metrics listed above (metric name | value), one per row.
+  Year-by-year returns included at the bottom.
+
+Sheet 2 — &quot;Monthly_Portfolio&quot;
+  One row per rebalance date:
+  rebal_date, month_label, portfolio_value, cash, n_held,
+  monthly_return%, cumulative_return%, drawdown%,
+  holdings (comma-separated symbols), exits (comma-sep), entries (comma-sep)
+
+Sheet 3 — &quot;Closed_Trades&quot;
+  All fields from the TRADE RECORD section above, sorted by exit_date.
+  Color-code: green rows = pnl_inr &gt; 0, red rows = pnl_inr &lt;= 0
+
+Sheet 4 — &quot;Open_Positions&quot;
+  All positions still open at END_DATE with:
+  symbol, category, entry_date, entry_price, current_price (last available),
+  qty, cost, current_value, unrealised_pnl_inr, unrealised_pnl%, hold_days
+
+Sheet 5 — &quot;Momentum_Scores&quot;
+  One row per (rebal_date, symbol) for the stocks that were SCORED that month, with:
+  rebal_date, symbol, category, rank, score, near_52w_high (1/0), rsi_monthly (value),
+  rsi_ok (1/0), above_200dma (1/0), passes_all_filters (1/0),
+  in_target_rank (rank &lt;= RANK_EXIT, 1/0), is_held (1/0 at end of rebalance)
+
+Sheet 6 — &quot;Universe&quot;
+  One row per Nifty 500 symbol: symbol, yf_symbol, category, status
+  (status = &quot;Loaded&quot; / &quot;Dropped - insufficient history&quot; / &quot;Dropped - no data&quot;)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT 2 — HTML FILE: N500_Momentum_V2_Report.html
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Single self-contained HTML file (all charts inline — NO external CDN scripts).
+Use plotly.offline.plot for all charts. For the FIRST figure call use
+include_plotlyjs=True (bundles ~3.5 MB of JS inline — works offline, no CDN).
+For every subsequent figure call use include_plotlyjs=False.
+Do NOT add &lt;script src=&quot;https://cdn.plot.ly/...&quot;&gt; to the HTML head.
+Dark background theme throughout (background #0D1B2A, text white/light gray).
+
+Include the following sections in order:
+
+  SECTION 1 — HEADER
+    Title: &quot;N500 Momentum V2 - Wider — Backtest Report&quot;
+    Subtitle: date range + initial capital + universe size (number of stocks loaded)
+              + &quot;Hold 15, exit rank &gt; 30&quot;
+
+  SECTION 2 — KPI CARDS (top row)
+    Show as large cards: CAGR%, MaxDD%, Sharpe, Sortino, Calmar,
+    Trade WR%, Alpha%, Final Value ₹
+
+  SECTION 3 — PORTFOLIO VALUE CURVE (DAILY)
+    Line chart: portfolio value over time vs Nifty 500 buy-and-hold
+    (both normalised to 100 at start for comparison)
+    X-axis = DAILY trading dates (computed from daily equity series below)
+    Y-axis = normalised value
+    Two lines: &quot;N500 Momentum V2&quot; (amber) and &quot;Nifty 500 B&amp;H&quot; (gray dashed)
+
+  SECTION 4 — DRAWDOWN CURVE (DAILY)
+    Area chart: portfolio drawdown % over time (always negative or zero)
+    MUST use the daily equity series — NOT monthly snapshots.
+    Fill below the 0 line. Show max drawdown as a horizontal dashed line.
+
+  SECTION 5 — MONTHLY RETURNS HEATMAP
+    Grid: rows = years, columns = Jan–Dec
+    Cell value = monthly return % for that month
+    Color: green shades for positive, red shades for negative, gray = no data
+    Show the value inside each cell.
+
+  SECTION 6 — ANNUAL RETURNS BAR CHART
+    Bar chart: year on X-axis, annual return % on Y-axis
+    Green bars for positive years, red for negative.
+
+  SECTION 7 — TRADE ANALYSIS (2x2 subplot grid)
+    A: PnL distribution histogram (green = profit trades, red = loss trades)
+    B: Hold duration histogram (hold_days buckets)
+    C: Exit reason pie chart (SL / Trail / Rotation)
+    D: Win rate % by category (Industry) — show only the top 15 categories by trade count
+
+  SECTION 8 — FULL CLOSED TRADES TABLE
+    Static HTML table in a scrollable container with a sticky header.
+    Rows colored green (profit) / red (loss), newest exit first.
+    Include: Trade#, Symbol, Category, Entry Date, Exit Date,
+    Entry ₹, Exit ₹, Qty, Cost ₹, Proceeds ₹, PnL ₹, PnL%, Hold Days,
+    Peak ₹, Exit Reason
+
+  SECTION 9 — OPEN POSITIONS TABLE
+    Current holdings as of END_DATE with unrealised PnL.
+
+  SECTION 10 — STRATEGY RULES, VERSION COMPARISON AND NOTES
+    a) Table of all parameters used in this run.
+    b) The V1 / V2 / V3 rules-comparison table from the &quot;VERSION IN THIS PROMPT&quot;
+       section above, with the V2 column highlighted in amber.
+    c) Notes box: survivorship bias (only current Nifty 500 constituents),
+       no transaction costs / taxes / slippage, signals and fills both use the
+       same-day close, stops and exits are checked only on rebalance dates.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LIBRARIES ALLOWED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  yfinance, pandas, numpy, math, openpyxl, plotly, requests, io, datetime, pathlib, warnings
+
+AUTO-INSTALL: Add this block at the very top of the script (before all other imports)
+so missing libraries are installed automatically on a fresh machine:
+
+  import subprocess, sys
+
+  def _ensure(pkg, import_as=None):
+      try:
+          __import__(import_as or pkg)
+      except ImportError:
+          print(f&quot;Installing {pkg}...&quot;)
+          subprocess.check_call([sys.executable, &quot;-m&quot;, &quot;pip&quot;, &quot;install&quot;, pkg, &quot;--quiet&quot;])
+
+  for _p, _i in [(&quot;yfinance&quot;,&quot;yfinance&quot;),(&quot;pandas&quot;,&quot;pandas&quot;),(&quot;numpy&quot;,&quot;numpy&quot;),
+                  (&quot;openpyxl&quot;,&quot;openpyxl&quot;),(&quot;plotly&quot;,&quot;plotly&quot;),(&quot;requests&quot;,&quot;requests&quot;)]:
+      _ensure(_p, _i)
+
+No other external dependencies. Script must run with a single:
+  python N500_Momentum_V2.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PRINT TO CONSOLE WHEN SCRIPT RUNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  - &quot;Downloading Nifty 500 constituent list from NSE...&quot; then &quot;N symbols in universe&quot;
+  - The survivorship-bias warning
+  - &quot;Downloading data for N stocks and Benchmark (^CRSLDX)...&quot;
+  - &quot;N stocks loaded, M dropped (insufficient history / no data)&quot;
+  - Progress per rebalance date:
+      &quot;2023-04-03 | Held: 15 | Cash: ₹X | Portfolio: ₹Y&quot;
+  - Final summary block with all key metrics
+  - &quot;Saved: N500_Momentum_V2_Results.xlsx&quot;
+  - &quot;Saved: N500_Momentum_V2_Report.html&quot;
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IMPORTANT IMPLEMENTATION NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Use Close prices only (not Adj Close) — yfinance auto-adjusts for splits
+2. For the 200 DMA: use the last DMA_PERIOD available trading days of Close,
+   not a calendar-day window
+3. Lookback returns use positional indexing: iloc[-LB-1] on the stock&#x27;s non-NaN
+   close history up to the rebalance date — not date arithmetic
+4. Stocks with no data row on a rebalance date: use the most recent available price
+   for marking to market (forward-fill gaps, but never look ahead). A stock may only
+   be BOUGHT if it has a real close on that rebalance date.
+5. Handle yfinance MultiIndex columns gracefully (flatten if needed). A single-ticker
+   batch returns flat columns — handle that case too.
+6. Benchmark (Nifty 500 ^CRSLDX): use for comparison only — it is never traded
+7. All monetary values in INR — use ₹ symbol in output
+8. Trade IDs should be sequential integers starting from 1
+9. Skip stocks with no yfinance data silently except for a console warning
+   (newly listed, delisted or renamed symbols are common in a 500-stock universe)
+10. Use warnings.filterwarnings(&quot;ignore&quot;) at the top
+11. WINDOWS UTF-8 FIX — add this immediately after &quot;import sys&quot;, before any print:
+      if hasattr(sys.stdout, &#x27;reconfigure&#x27;):
+          sys.stdout.reconfigure(encoding=&#x27;utf-8&#x27;, errors=&#x27;replace&#x27;)
+    Without this, printing ₹ crashes on Windows (cp1252 codec error).
+12. SELF-CONTAINED HTML — do NOT use CDN script tags. Instead:
+      _first_fig = [True]
+      def fig_to_div(fig):
+          if _first_fig[0]:
+              _first_fig[0] = False
+              return pyo.plot(fig, include_plotlyjs=True, output_type=&quot;div&quot;)
+          return pyo.plot(fig, include_plotlyjs=False, output_type=&quot;div&quot;)
+    This bundles Plotly JS inline in the first figure div. All subsequent
+    figures reuse it.
+13. DAILY EQUITY CURVE — after the backtest loop, compute daily portfolio values:
+    a) Save port_state = {symbol: qty} in each monthly_records entry
+    b) After the loop, iterate each monthly segment (rebalance date up to the day
+       before the next one) and use forward-filled closes:
+         held_val += qty * price_on_that_day
+       (holdings fixed between rebalance dates, cash constant between rebalances)
+    c) Use daily_df[&quot;dd_pct&quot;] for Section 4 (DD curve) — smooth curves that capture
+       intra-month drawdowns, not just month-end snapshots
+    d) Use daily_df for Section 3 (equity curve) vs daily benchmark
+14. PIE CHART IN SUBPLOT — go.Pie() cannot go into a default &quot;xy&quot; subplot.
+    In make_subplots(), declare specs for the Pie position as &quot;domain&quot;:
+      specs=[[{&quot;type&quot;:&quot;xy&quot;},{&quot;type&quot;:&quot;xy&quot;}],[{&quot;type&quot;:&quot;domain&quot;},{&quot;type&quot;:&quot;xy&quot;}]]
+15. Max drawdown in the DD chart annotation: use the daily min (max_dd_daily),
+    not the monthly min
+16. PERFORMANCE — 500 stocks x ~60 rebalances: pre-compute each stock&#x27;s non-NaN close
+    Series once, and pre-compute month-end closes per stock once (resample to month-end)
+    instead of rebuilding them inside the rebalance loop. Avoid per-cell .loc in tight
+    loops where a pre-built numpy lookup will do. Target runtime: a few minutes after
+    the download.
+17. The 52-week-high, monthly-RSI and 200-DMA filters are ENTRY filters only — do not
+    use them to trigger exits
+
+═════════════════════════════════════════════════════════════════════════════
+END OF PROMPT
+═════════════════════════════════════════════════════════════════════════════</textarea>
+
+  <div class="footer">
+    Strategy: N500 Momentum V2 - Wider &nbsp;|&nbsp; Universe: Nifty 500 stocks &nbsp;|&nbsp; Hold 15, sell if rank &gt; 30, no regime filter &nbsp;|&nbsp; Generated 2026-12-11
+  </div>
+
+</div>
+
+<script>
+function copyPrompt() {
+  var ta = document.getElementById('raw-text');
+  ta.select();
+  document.execCommand('copy');
+  var btn = document.querySelector('.copy-btn');
+  btn.textContent = '✓ Copied!';
+  btn.style.background = '#4ADE80';
+  setTimeout(function() {
+    btn.textContent = '⌘ Copy Full Prompt';
+    btn.style.background = '#F5A623';
+  }, 2000);
+}
+</script>
+</body>
+</html>

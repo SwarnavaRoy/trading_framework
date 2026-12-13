@@ -1,0 +1,77 @@
+# V1-Equivalent Momentum Strategy (Test Fixture / Template Reference)
+# Replicates the original N500_Momentum_V1.py configuration.
+# Used strictly for tests and as a reference template. Real strategy folders are in Sub-Task 8.
+
+name: "n500_momentum_v1_base"
+description: "V1 Base Momentum strategy with 6 stocks, monthly rebalance on Nifty 500"
+
+# Universe & Benchmark
+universe: "nifty500"
+benchmark: "^CRSLDX"
+
+# Rebalancing Schedule: monthly on the first trading day of each month
+schedule:
+  frequency: "monthly"
+
+# Execution Timing: signal evaluated on rebalance-day close, same_close fill for V1 parity testing
+execution:
+  signal_on: "close"
+  fill: "same_close"
+
+# Capital & Position Sizing
+capital:
+  initial_capital: 1000000.0
+  n_hold: 6
+  sizing: "equal_weight"
+
+# Scoring Block: Multi-lookback weighted momentum
+score:
+  block: "momentum_score"
+  params:
+    lookbacks: [21, 63, 126, 252]
+    weights: [0.15, 0.40, 0.30, 0.15]
+    min_history: 262
+
+# Entry Filters (applied only to new entries)
+entry_filters:
+  - block: "near_high_gate"
+    params:
+      lookback: 252
+      pct: 0.20
+  - block: "monthly_rsi_gate"
+    params:
+      period: 14
+      rsi_min: 50
+      rsi_max: 70
+  - block: "dma_gate"
+    params:
+      period: 200
+
+# Market Regime Gate: null in V1 (V3 introduces Nifty 500 200-DMA regime)
+regime: null
+
+# Exits (evaluated in strict order: Hard Stop -> Trailing Stop -> Rotation)
+exits:
+  - block: "hard_stop"
+    params:
+      sl_pct: 0.15
+  - block: "trailing_stop"
+    params:
+      trail_pct: 0.20
+  - block: "rank_rotation"
+    params:
+      rank_exit: 6
+
+# Costs: placeholders with 0.0 defaults (Sub-Task 5 defines the cost model)
+costs:
+  brokerage_pct: 0.0
+  stt_pct: 0.0
+  slippage_pct: 0.0
+  other_pct: 0.0
+
+# Liquid fund interest rate on idle cash
+cash_rate: 0.05
+
+# Backtest date range
+start_date: "2014-01-01"
+end_date: "2024-12-31"

@@ -1,0 +1,16 @@
+# Minimum versions. Install manually on the target system (Python >= 3.9):
+#   python3 -m venv .venv && source .venv/bin/activate     (Windows: .venv\Scripts\activate)
+#   pip install -r requirements.txt
+# Every third-party import in core/ and run.py is listed below (checked by tests/test_selftest.py).
+pandas>=1.5
+numpy>=1.23
+yfinance>=0.2.40
+pyarrow>=10.0        # not imported directly: pandas uses it to read/write the Parquet price store
+pyyaml>=6.0          # imported as "yaml"
+plotly>=5.15
+openpyxl>=3.1
+requests>=2.28
+pytest>=7.0          # tests only; the selftest and all other commands do not need it
+
+# Optional: SQL queries over the Parquet store (not used by any code today)
+# duckdb>=0.9

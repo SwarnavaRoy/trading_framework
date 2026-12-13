@@ -1,0 +1,134 @@
+# =============================================================================
+# STRATEGY TEMPLATE  (copy this whole folder, see README_HOW_TO.md)
+# =============================================================================
+# This file is valid as it stands: it is a simple momentum strategy that you can
+# validate and backtest right away. Edit the values, keep the keys.
+#
+#   python3 run.py strategy validate <your_folder_name>
+#
+# Every key is explained in docs/STRATEGY_FORMAT.md. Blocks and their parameters:
+#   python3 run.py blocks
+# Unknown keys, unknown block names and bad parameter values are refused with the
+# path of the problem (for example "exits[1].trailing_stop: ...").
+# =============================================================================
+
+# Unique name. Use the same text as the folder name. Letters, digits and underscores.
+name: "my_new_strategy"
+
+# One line that says what it is. Shown in reports.
+description: "Template: top 10 momentum stocks, monthly, 200-day filter only"
+
+# ---- Universe ---------------------------------------------------------------
+# "nifty500"  : the Nifty 500 stocks (dated snapshot from `data update`)
+# "etf"       : the 54 ETFs in core/data/etf_universe.py
+# [A, B, C]   : your own explicit list of symbols, e.g. ["RELIANCE", "TCS"]
+universe: "nifty500"
+
+# Index used as the benchmark line in reports (and by the regime filter).
+benchmark: "^CRSLDX"
+
+# ---- Schedule ---------------------------------------------------------------
+# frequency: monthly  = first trading day of each month
+#            weekly   = every week on `weekday`
+#            biweekly = every second week on `weekday`, counted from `anchor`
+# weekday  : mon | tue | wed | thu | fri (weekly / biweekly only; default fri).
+#            If that day is a market holiday the PREVIOUS trading day is used.
+# anchor   : a date (YYYY-MM-DD) that fixes which weeks count (biweekly only), so the
+#            dates do not move when you change the start date.
+schedule:
+  frequency: "monthly"
+  # weekday: "fri"
+  # anchor: "2021-11-05"
+
+# ---- Execution --------------------------------------------------------------
+# signal_on: "close"  : rankings and signals use the close of the rebalance day (only option)
+# fill     : "next_open"  : orders fill at the OPEN of the next trading day (recommended, realistic)
+#            "same_close" : fill at the signal close. Only for parity tests with old scripts.
+execution:
+  signal_on: "close"
+  fill: "next_open"
+
+# ---- Capital and sizing -----------------------------------------------------
+capital:
+  initial_capital: 1000000   # INR, must be > 0
+  n_hold: 10                 # maximum number of positions (integer >= 1)
+  sizing: "equal_weight"     # only option: each new buy gets 1/n_hold of portfolio value
+
+# ---- Ranking score ----------------------------------------------------------
+# momentum_score: weighted sum of % returns over the lookbacks (trading days).
+# lookbacks and weights must have the same length. min_history must exceed the
+# longest lookback; assets with fewer rows are not ranked.
+score:
+  block: "momentum_score"
+  params:
+    lookbacks: [21, 63, 126, 252]
+    weights: [0.15, 0.40, 0.30, 0.15]
+    min_history: 262
+
+# ---- Entry filters ----------------------------------------------------------
+# A NEW position needs to pass ALL of these. Held positions are never sold for
+# failing a filter. Available: dma_gate, near_high_gate, monthly_rsi_gate.
+# An empty list [] means "no filter".
+entry_filters:
+  - block: "dma_gate"        # price must be above its 200-day average
+    params:
+      period: 200
+  # - block: "near_high_gate"   # within 20% of the 252-day high
+  #   params:
+  #     lookback: 252
+  #     pct: 0.20
+  # - block: "monthly_rsi_gate" # monthly RSI between 50 and 70
+  #   params:
+  #     period: 14
+  #     rsi_min: 50
+  #     rsi_max: 70
+
+# ---- Regime filter (optional) -----------------------------------------------
+# null = no regime filter. To switch it on, replace `null` with the block below:
+#   regime:
+#     block: "regime_filter"
+#     params:
+#       index_symbol: "^CRSLDX"
+#       dma_period: 200
+#     exit_all: true       # BEAR: sell everything
+#     skip_entries: true   # BEAR: buy nothing
+regime: null
+
+# ---- Exits ------------------------------------------------------------------
+# Checked in the order written, the first one that fires labels the exit.
+# Available: hard_stop, trailing_stop, regime_exit, rank_rotation.
+# Stops are checked on rebalance dates only.
+exits:
+  - block: "hard_stop"       # sell if price <= entry * (1 - sl_pct)
+    params:
+      sl_pct: 0.15
+  - block: "trailing_stop"   # sell if price <= highest price since entry * (1 - trail_pct)
+    params:
+      trail_pct: 0.20
+  - block: "rank_rotation"   # sell if rank > rank_exit (rank among stocks that pass the filters)
+    params:
+      rank_exit: 10
+
+# ---- Costs ------------------------------------------------------------------
+# All four are FRACTIONS of traded value, charged on BOTH the buy and the sell
+# (0.001 means 0.1%; that only shows the unit, it is not advice). They are ZERO by
+# default, so backtests are optimistic. Fill in real numbers from your contract note.
+# Typical categories:
+#   brokerage_pct : broker commission per side
+#   stt_pct       : securities transaction tax (check the current rate for your product)
+#   slippage_pct  : price impact / difference between expected and actual fill
+#   other_pct     : exchange charges, SEBI fee, stamp duty, GST on fees, depository charges
+costs:
+  brokerage_pct: 0.0
+  stt_pct: 0.0
+  slippage_pct: 0.0
+  other_pct: 0.0
+
+# Yearly interest earned on idle cash (liquid-fund proxy), as a fraction: 0.05 = 5%.
+cash_rate: 0.05
+
+# ---- Backtest window (optional) ---------------------------------------------
+# YYYY-MM-DD. Leave both out to use all stored data. The command line
+# (--start / --end) overrides them.
+start_date: "2021-11-01"
+end_date: "2026-11-30"

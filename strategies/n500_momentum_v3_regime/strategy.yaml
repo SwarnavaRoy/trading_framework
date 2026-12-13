@@ -1,0 +1,93 @@
+# N500 Momentum V3 - Regime
+# Rules come from prompt.html (the original master prompt, copied unchanged).
+# Plain-language description: strategy.md. Format reference: docs/STRATEGY_FORMAT.md.
+#
+# V1 / V2 / V3 share every rule except three keys:
+#   capital.n_hold, exits -> rank_rotation.rank_exit, and regime.
+# V3 = V2 (15 stocks, sell when rank > 30) plus a Nifty 500 200-day-average regime filter.
+
+name: "n500_momentum_v3_regime"
+description: "Nifty 500 momentum, 15 stocks, rank exit 30, Nifty 500 200-DMA regime filter, monthly rebalance"
+
+# What to trade, and what to compare against.
+universe: "nifty500"       # "nifty500" | "etf" | explicit list of symbols
+benchmark: "^CRSLDX"       # Nifty 500 index (also feeds the regime filter)
+
+# When to trade: first trading day of each month.
+schedule:
+  frequency: "monthly"     # weekly | biweekly | monthly
+
+# Timing: signals use the close of the rebalance day; orders are filled at the OPEN of the
+# next trading day. The original script filled at the same close ("same_close"), so results differ.
+# "same_close" is only for the parity test (tests/fixtures/strategy.yaml), not for real use.
+execution:
+  signal_on: "close"
+  fill: "next_open"
+
+capital:
+  initial_capital: 1000000   # INR (10 lakh), as in the prompt
+  n_hold: 15                 # maximum number of stocks held (V3 = 15)
+  sizing: "equal_weight"     # each new entry gets 1/n_hold of portfolio value
+
+# Ranking: weighted % return over 1M / 3M / 6M / 12M (21 / 63 / 126 / 252 trading days).
+score:
+  block: "momentum_score"
+  params:
+    lookbacks: [21, 63, 126, 252]
+    weights: [0.15, 0.40, 0.30, 0.15]
+    min_history: 262         # stocks with fewer rows of history are not scored
+
+# Entry filters: a NEW position needs ALL three. Held stocks are never sold for failing them.
+entry_filters:
+  - block: "near_high_gate"  # within 20% of the 52-week high
+    params:
+      lookback: 252
+      pct: 0.20
+  - block: "monthly_rsi_gate"  # monthly RSI(14) between 50 and 70, completed months only
+    params:
+      period: 14
+      rsi_min: 50
+      rsi_max: 70
+  - block: "dma_gate"        # price above its 200-day average
+    params:
+      period: 200
+
+# Market regime: BEAR when the Nifty 500 closes at or below its 200-day average.
+# In BEAR the strategy sells everything (exit_all) and buys nothing (skip_entries).
+# The engine adds the "Regime" exit automatically (after SL and Trail, before Rotation),
+# so it is not repeated in the exits list below.
+regime:
+  block: "regime_filter"
+  params:
+    index_symbol: "^CRSLDX"
+    dma_period: 200
+  exit_all: true
+  skip_entries: true
+
+# Exits, checked in this order on each rebalance date: stop loss, trailing stop, (regime), rotation.
+exits:
+  - block: "hard_stop"       # sell if price <= entry * (1 - 0.15)
+    params:
+      sl_pct: 0.15
+  - block: "trailing_stop"   # sell if price <= highest price since entry * (1 - 0.20)
+    params:
+      trail_pct: 0.20
+  - block: "rank_rotation"   # sell if rank > 30 (rank among stocks that pass the entry filters)
+    params:
+      rank_exit: 30
+
+# Costs are ZERO on purpose (user decision), so results are optimistic.
+# Each value is a FRACTION of traded value, charged on BOTH the buy and the sell
+# (a value of 0.001 would mean 0.1%; that is only an illustration of the unit, not advice).
+# Fill these in from your broker's contract note before trusting the numbers:
+costs:
+  brokerage_pct: 0.0   # broker commission per side
+  stt_pct: 0.0         # securities transaction tax (delivery trades: check the current rate)
+  slippage_pct: 0.0    # price impact / difference between expected and actual fill
+  other_pct: 0.0       # exchange charges, SEBI fee, stamp duty, GST on fees, depository charges
+
+cash_rate: 0.05        # 5% a year on idle cash (liquid-fund proxy)
+
+# Backtest window from the prompt.
+start_date: "2021-11-01"
+end_date: "2026-11-30"

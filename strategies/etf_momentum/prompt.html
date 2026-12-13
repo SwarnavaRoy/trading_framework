@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETF Momentum Backtest — Master Prompt</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0D1B2A;
+    color: #D0D8E4;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 32px 24px;
+  }
+  .page { max-width: 960px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    border-top: 4px solid #F5A623;
+    padding-top: 20px;
+    margin-bottom: 32px;
+  }
+  .header h1 {
+    font-size: 26px;
+    color: #F5A623;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .header p {
+    color: #8A9BB0;
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  /* Copy button */
+  .copy-wrap {
+    margin-bottom: 28px;
+  }
+  .copy-btn {
+    background: #F5A623;
+    color: #0D1B2A;
+    border: none;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+  .copy-btn:hover { background: #e09410; }
+  .copy-note { color: #8A9BB0; font-size: 12px; margin-top: 8px; }
+
+  /* Section headings */
+  h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #F5A623;
+    margin: 28px 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #1E3148;
+  }
+
+  /* Prompt box */
+  .prompt-box {
+    background: #0A1520;
+    border: 1px solid #1E3A5F;
+    border-radius: 6px;
+    padding: 24px 28px;
+    white-space: pre-wrap;
+    font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #C8D8E8;
+    overflow-x: auto;
+  }
+
+  /* Highlight elements inside prompt */
+  .prompt-box .h-amber  { color: #F5A623; font-weight: 700; }
+  .prompt-box .h-green  { color: #4ADE80; }
+  .prompt-box .h-divider { color: #2E5077; }
+
+  /* Hidden textarea for copy */
+  #raw-text { position: absolute; left: -9999px; top: 0; }
+
+  /* Footer */
+  .footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid #1E3148;
+    color: #4A6080;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>ETF Momentum Rotation — Master Prompt</h1>
+    <p>Paste this entire prompt into any new Claude conversation to generate ETF_Momentum_Test_1.py</p>
+  </div>
+
+  <div class="copy-wrap">
+    <button class="copy-btn" onclick="copyPrompt()">&#x2398; Copy Full Prompt</button>
+    <p class="copy-note">Copies the complete plain-text prompt to your clipboard — ready to paste into Claude.</p>
+  </div>
+
+  <h2>Full Prompt Text</h2>
+
+  <div class="prompt-box" id="prompt-display">
+<span class="h-amber">═══════════════════════════════════════════════════════════════════════════════
+MASTER PROMPT — ETF Momentum Rotation Backtest
+Paste this entire prompt into a new Claude conversation to get the full script.
+═══════════════════════════════════════════════════════════════════════════════</span>
+
+Write a complete Python backtest script with the following exact specifications.
+Do not change any rules, parameters, or logic — implement exactly as described.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FILE NAME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+ETF_Momentum_Test_1.py
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+USER INPUTS (ask at the top of the script as variables — easy to change)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+START_DATE      = "2021-01-01"    # backtest start date (YYYY-MM-DD)
+END_DATE        = "2026-08-31"    # backtest end date   (YYYY-MM-DD)
+INITIAL_CAPITAL = 1_000_000      # starting capital in INR (₹10 lakh default)
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT DIRECTORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+OUTPUT_DIR = Path(__file__).parent / "ETF_Momentum_Output"
+# Saves in a folder called ETF_Momentum_Output next to the script file.
+# Works on Windows, Mac, and Linux — no hardcoded drive letter or path.
+# Folder is created automatically if it does not exist.
+
+Use this at the top of the script:
+  from pathlib import Path
+  OUTPUT_DIR = Path(__file__).parent / "ETF_Momentum_Output"
+  OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SKIP LOGIC (check before building or running)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Add this logic at the very top of the script, before any data download:
+
+  EXCEL_PATH = OUTPUT_DIR / "ETF_Momentum_Test_1_Results.xlsx"
+  HTML_PATH  = OUTPUT_DIR / "ETF_Momentum_Test_1_Report.html"
+
+  # If BOTH output files already exist in OUTPUT_DIR, skip running the backtest:
+  #   - Print: "Outputs already exist. Skipping backtest."
+  #   - Print the full paths of the Excel and HTML files.
+  #   - Open the HTML file in the default browser: webbrowser.open(str(HTML_PATH))
+  #   - Exit immediately: sys.exit(0)
+  # Only run the full backtest if the output files are NOT both present.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CLAUDE RESPONSE FORMAT (print this status in your chat response)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+After completing each action, print a point-by-point status in your chat
+response using this exact format:
+
+SCENARIO A — First time (no script, no outputs exist):
+
+  ETF Momentum Rotation Backtest
+  ────────────────────────────────
+  [1] Skip check         → outputs not found — proceeding
+  [2] Writing script     → ETF_Momentum_Test_1.py ✓
+  [3] Auto-install       → yfinance ✓  pandas ✓  numpy ✓  openpyxl ✓  plotly ✓
+  [4] Running backtest   → downloading 54 ETFs... done
+  [5] Backtest loop      → N months processed ✓
+  [6] Metrics computed   → CAGR X% | MaxDD X% | Sharpe X.XX
+  [7] Excel saved        → ETF_Momentum_Test_1_Results.xlsx ✓
+  [8] HTML saved         → ETF_Momentum_Test_1_Report.html ✓
+  [9] Opening browser    → report launched ✓
+
+SCENARIO B — Second time (script exists AND both outputs already exist):
+
+  ETF Momentum Rotation Backtest
+  ────────────────────────────────
+  [1] Skip check         → both outputs found — skipping backtest
+  [2] Script             → ETF_Momentum_Test_1.py already exists ✓
+  [3] Outputs            → ETF_Momentum_Test_1_Results.xlsx already exists ✓
+                           ETF_Momentum_Test_1_Report.html already exists ✓
+  [4] Opening browser    → report launched ✓
+
+Fill in the actual numbers (months, CAGR, MaxDD, Sharpe) from the run.
+Do not skip any step line — show all steps even if a step was a no-op.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DATA SOURCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Use yfinance ONLY. Download daily OHLC data for all ETFs and NIFTY 500 index.
+- ETF data : download each symbol with yfinance, use the "Close" column
+- Index BM : "^CRSLDX" for Nifty 500 (buy-and-hold benchmark)
+- Data window: download from (START_DATE minus 400 calendar days) to END_DATE
+  so that the 200-DMA and 252-trading-day lookback are fully available from
+  START_DATE onwards
+- Drop any ETF that has fewer than 262 trading-day rows in the download
+  (insufficient history for the 12M lookback) — exclude it permanently
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ETF UNIVERSE — C54 (54 ETFs, hardcoded)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Use these exact yfinance symbols and category labels:
+
+Symbol (NSE)    yfinance Symbol     Category
+──────────────────────────────────────────────────────────
+NIFTYBEES       NIFTYBEES.NS        Broad_Equity
+JUNIORBEES      JUNIORBEES.NS       Broad_Equity
+MID150BEES      MID150BEES.NS       Broad_Equity
+MIDSELIETF      MIDSELIETF.NS       Broad_Equity
+MONIFTY500      MONIFTY500.NS       Broad_Equity
+HDFCSML250      HDFCSML250.NS       Broad_Equity
+MOM100          MOM100.NS           Broad_Equity
+BANKBEES        BANKBEES.NS         Banking_Finance
+PSUBNKBEES      PSUBNKBEES.NS       Banking_Finance
+PVTBANIETF      PVTBANIETF.NS       Banking_Finance
+FINIETF         FINIETF.NS          Banking_Finance
+ITBEES          ITBEES.NS           Sector
+PHARMABEES      PHARMABEES.NS       Sector
+AUTOBEES        AUTOBEES.NS         Sector
+CONSUMBEES      CONSUMBEES.NS       Sector
+CONSUMER        CONSUMER.NS         Sector
+FMCGIETF        FMCGIETF.NS         Sector
+CHEMICAL        CHEMICAL.NS         Sector
+METALIETF       METALIETF.NS        Sector
+OILIETF         OILIETF.NS          Sector
+COMMOIETF       COMMOIETF.NS        Sector
+INFRAIETF       INFRAIETF.NS        Sector
+CPSEETF         CPSEETF.NS          Sector
+ICICIB22        ICICIB22.NS         Sector
+MOCAPITAL       MOCAPITAL.NS        Sector
+MODEFENCE       MODEFENCE.NS        Sector
+MOREALTY        MOREALTY.NS         Sector
+MOTOUR          MOTOUR.NS           Sector
+GROWWPOWER      GROWWPOWER.NS       Sector
+GROWWRAIL       GROWWRAIL.NS        Sector
+GROWWHOSPI      GROWWHOSPI.NS       Sector
+DIVOPPBEES      DIVOPPBEES.NS       Thematic
+EVINDIA         EVINDIA.NS          Thematic
+INTERNET        INTERNET.NS         Thematic
+MNC             MNC.NS              Thematic
+SELECTIPO       SELECTIPO.NS        Thematic
+TOP10ADD        TOP10ADD.NS         Thematic
+LOWVOLIETF      LOWVOLIETF.NS       Factor
+NV20IETF        NV20IETF.NS         Factor
+QUAL30IETF      QUAL30IETF.NS       Factor
+NIFTYQLITY      NIFTYQLITY.NS       Factor
+MONQ50          MONQ50.NS           Factor
+HDFCGROWTH      HDFCGROWTH.NS       Factor
+MOM50           MOM50.NS            Factor
+MOMENTUM50      MOMENTUM50.NS       Factor
+MOVALUE         MOVALUE.NS          Factor
+MON100          MON100.NS           International
+MAFANG          MAFANG.NS           International
+HNGSNGBEES      HNGSNGBEES.NS       International
+GOLDBEES        GOLDBEES.NS         Gold_Silver
+SILVERBEES      SILVERBEES.NS       Gold_Silver
+LTGILTBEES      LTGILTBEES.NS       Bonds
+EBBETF0430      EBBETF0430.NS       Bonds
+GILT5YBEES      GILT5YBEES.NS       Bonds
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STRATEGY PARAMETERS (hardcoded — do not make these user-changeable)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+N_HOLD       = 6          # hold top 6 ETFs at all times
+LB           = [21, 63, 126, 252]           # lookback windows in trading days
+WEIGHTS      = [0.15, 0.40, 0.30, 0.15]    # 1M, 3M, 6M, 12M weights
+DMA_PERIOD   = 200        # 200-day moving average entry gate
+MIN_HISTORY  = 262        # minimum trading days needed (252 + 10 buffer)
+SL_PCT       = 0.15       # hard stop loss: sell if price &lt;= entry * 0.85
+TRAIL_PCT    = 0.20       # trail stop: sell if price &lt;= peak * 0.80
+LIQUID_RATE  = 0.05       # 5% p.a. on uninvested cash (liquid fund proxy)
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MOMENTUM SCORE FORMULA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Score = ret_1m*0.15 + ret_3m*0.40 + ret_6m*0.30 + ret_12m*0.15
+
+Where:
+  ret_1m  = (Close[today] - Close[21 td ago])  / Close[21 td ago]  * 100
+  ret_3m  = (Close[today] - Close[63 td ago])  / Close[63 td ago]  * 100
+  ret_6m  = (Close[today] - Close[126 td ago]) / Close[126 td ago] * 100
+  ret_12m = (Close[today] - Close[252 td ago]) / Close[252 td ago] * 100
+
+td = trading days (use positional indexing on the sorted date index, not calendar days)
+Exclude any ETF that does not have at least MIN_HISTORY rows available on that date.
+Higher score = stronger momentum = ranked higher.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REBALANCING SCHEDULE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Rebalance on the FIRST TRADING DAY of each calendar month within [START_DATE, END_DATE].
+"First trading day" = first date in the price data for that month.
+All decisions (scoring, exits, entries) use the CLOSING PRICE on that rebalance date.
+No intra-month action — everything happens only on rebalance dates.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FULL REBALANCING SEQUENCE (run in this exact order every rebalance date)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Step 1 : Accrue liquid interest on idle cash since last rebalance date
+           interest = cash * LIQUID_RATE / 365 * calendar_days_since_last_rebal
+
+Step 2 : Mark all held positions to market (update current_price for each)
+
+Step 3 : Update peak for each position
+           if current_price > peak: peak = current_price  (ratchet — never decreases)
+
+Step 4 : Compute momentum score for all ETFs that have enough history
+
+Step 5 : Rank all scored ETFs descending by score → identify target top 6
+
+Step 6 : Loop through all currently held ETFs — check exits in priority order:
+           EXIT 1 (Hard SL):  current_price &lt;= entry_price * (1 - SL_PCT)  → SELL
+           EXIT 2 (Trail):    current_price &lt;= peak_price  * (1 - TRAIL_PCT) → SELL
+           EXIT 3 (Rotation): ETF not in top 6 target → SELL
+           If none fire → HOLD
+           Add sell proceeds to cash.
+
+Step 7 : Loop through top 6 ETFs not currently held → check entry gate:
+           ENTRY GATE (DMA200): current_price > mean(Close[-DMA_PERIOD:])
+           If ABOVE 200 DMA → BUY
+             allocation = total_portfolio_value / N_HOLD
+             qty = floor(allocation / current_price)   ← always integer units
+             cost = qty * current_price
+             Deduct cost from cash. Record entry.
+           If BELOW 200 DMA → SKIP (slot stays empty, no substitution with #7)
+
+Step 8 : Record portfolio snapshot for this month
+
+total_portfolio_value = sum(qty * current_price for all held) + cash
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+POSITION SIZING RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+- Equal weight: 1/N_HOLD of total portfolio per new entry
+- Qty = floor(target_allocation / entry_price)  — always whole units, no fractions
+- Residual cash from rounding stays in cash (earns liquid rate)
+- Existing positions are NOT rebalanced to maintain exact 1/6
+  (only new entries are sized at 1/6; existing holdings drift naturally)
+- If a top-6 ETF fails DMA200, that slot stays empty — do NOT substitute with #7
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TRADE RECORD — track this for every trade
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+For each closed trade record:
+  trade_id, symbol, category, entry_date, exit_date,
+  entry_price, exit_price, qty,
+  cost (entry_price * qty), proceeds (exit_price * qty),
+  pnl_inr (proceeds - cost), pnl_pct ((exit_price/entry_price - 1)*100),
+  hold_days (calendar days from entry to exit),
+  peak_price (highest price seen during hold),
+  exit_reason ("SL" / "Trail" / "Rotation"),
+  momentum_score_at_entry
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PERFORMANCE METRICS TO COMPUTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+From monthly portfolio value series:
+  CAGR%          = ((final_value / initial_capital) ^ (1 / years)) - 1) * 100
+  MaxDD%         = max peak-to-trough drawdown in portfolio value * 100
+  Sharpe         = (avg_monthly_return - Rf/12) / std_monthly_return * sqrt(12)
+                   [Rf = 6% p.a. = 0.5% per month]
+  Sortino        = (avg_annual_excess_return) / downside_std * sqrt(12)
+                   [downside_std = std of negative monthly returns only]
+  Calmar         = CAGR% / abs(MaxDD%)
+  Volatility%    = std_monthly_return * sqrt(12) * 100
+  WinRate_M%     = % of rebalance months with positive return
+  BM_CAGR%       = Nifty 500 buy-and-hold CAGR for same period
+  Alpha%         = CAGR% - BM_CAGR%
+  Final_Value    = ending portfolio value in INR
+  N_Trades       = total closed trades
+  Trade_WR%      = % of closed trades with pnl_inr > 0
+  Avg_Hold_Days  = average calendar days per closed trade
+  Avg_PnL%       = average pnl_pct across all closed trades
+  Best_Trade%    = highest pnl_pct among all closed trades
+  Worst_Trade%   = lowest pnl_pct among all closed trades
+  Exit_SL        = count of trades exited via Hard SL
+  Exit_Trail     = count of trades exited via Trail stop
+  Exit_Rotation  = count of trades exited via Rotation
+
+Year-by-year annual returns: for each calendar year in the backtest.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT 1 — EXCEL FILE: ETF_Momentum_Test_1_Results.xlsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Sheet 1 — "Summary"
+  All performance metrics listed above (metric name | value), one per row.
+  Year-by-year returns included at the bottom.
+
+Sheet 2 — "Monthly_Portfolio"
+  One row per rebalance date:
+  rebal_date, month_label, portfolio_value, cash, n_held,
+  monthly_return%, cumulative_return%, drawdown%,
+  holdings (comma-separated symbols), exits (comma-sep), entries (comma-sep)
+
+Sheet 3 — "Closed_Trades"
+  All fields from the TRADE RECORD section above, sorted by exit_date.
+  Color-code: green rows = pnl_inr > 0, red rows = pnl_inr &lt;= 0
+
+Sheet 4 — "Open_Positions"
+  All positions still open at END_DATE with:
+  symbol, category, entry_date, entry_price, current_price (last available),
+  qty, cost, current_value, unrealised_pnl_inr, unrealised_pnl%, hold_days
+
+Sheet 5 — "Momentum_Scores"
+  One row per (rebal_date, symbol) — the score computed for every ETF
+  at every rebalance date, plus whether it was in top 6 (1/0), and held (1/0)
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT 2 — HTML FILE: ETF_Momentum_Test_1_Report.html
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+Single self-contained HTML file (all charts inline — NO external CDN scripts).
+Use plotly.offline.plot for all charts. For the FIRST figure call use
+include_plotlyjs=True (bundles ~3.5 MB of JS inline — works offline, no CDN).
+For every subsequent figure call use include_plotlyjs=False.
+Do NOT add &lt;script src="https://cdn.plot.ly/..."&gt; to the HTML head.
+Dark background theme throughout (background #0D1B2A, text white/light gray).
+
+Include the following sections in order:
+
+  SECTION 1 — HEADER
+    Title: "ETF Momentum Rotation — Backtest Report"
+    Subtitle: date range + initial capital + universe size
+
+  SECTION 2 — KPI CARDS (top row)
+    Show as large cards: CAGR%, MaxDD%, Sharpe, Sortino, Calmar,
+    Trade WR%, Alpha%, Final Value ₹
+
+  SECTION 3 — PORTFOLIO VALUE CURVE (DAILY)
+    Line chart: portfolio value over time vs Nifty 500 buy-and-hold
+    (both normalised to 100 at start for comparison)
+    X-axis = DAILY trading dates (computed from daily equity series below)
+    Y-axis = normalised value
+    Two lines: "ETF Momentum" (amber) and "Nifty 500 B&amp;H" (gray dashed)
+
+  SECTION 4 — DRAWDOWN CURVE (DAILY)
+    Area chart: portfolio drawdown % over time (always negative or zero)
+    MUST use the daily equity series — NOT monthly snapshots.
+    Monthly-only drawdown looks stepped/wrong; daily gives smooth curves.
+    Fill below the 0 line. Show max drawdown as a horizontal dashed line.
+
+  SECTION 5 — MONTHLY RETURNS HEATMAP
+    Grid: rows = years, columns = Jan–Dec
+    Cell value = monthly return % for that month
+    Color: green shades for positive, red shades for negative, gray = no data
+    Show the value inside each cell.
+
+  SECTION 6 — ANNUAL RETURNS BAR CHART
+    Bar chart: year on X-axis, annual return % on Y-axis
+    Green bars for positive years, red for negative.
+
+  SECTION 7 — TRADE ANALYSIS
+    Sub-section A: PnL distribution histogram
+      X = pnl_pct buckets, Y = trade count
+      Color: green for profit trades, red for loss trades
+    Sub-section B: Hold duration histogram
+      X = hold_days buckets, Y = trade count
+    Sub-section C: Exit reason pie chart
+      SL / Trail / Rotation breakdown
+    Sub-section D: Category win rate bar chart
+      X = ETF category, Y = win rate % for trades in that category
+
+  SECTION 8 — FULL CLOSED TRADES TABLE
+    Sortable HTML table with all closed trade fields.
+    Rows colored green (profit) / red (loss).
+    Include: Trade#, Symbol, Category, Entry Date, Exit Date,
+    Entry ₹, Exit ₹, Qty, Cost ₹, Proceeds ₹, PnL ₹, PnL%, Hold Days,
+    Peak ₹, Exit Reason
+
+  SECTION 9 — OPEN POSITIONS TABLE
+    Current holdings as of END_DATE with unrealised PnL.
+
+  SECTION 10 — STRATEGY RULES SUMMARY
+    Plain text / table listing all parameters used in this run.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LIBRARIES ALLOWED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+  yfinance, pandas, numpy, math, openpyxl, plotly, datetime, pathlib, warnings
+
+AUTO-INSTALL: Add this block at the very top of the script (before all other imports)
+so missing libraries are installed automatically on a fresh machine:
+
+  import subprocess, sys
+
+  def _ensure(pkg, import_as=None):
+      try:
+          __import__(import_as or pkg)
+      except ImportError:
+          print(f"Installing {pkg}...")
+          subprocess.check_call([sys.executable, "-m", "pip", "install", pkg, "--quiet"])
+
+  for _p, _i in [("yfinance","yfinance"),("pandas","pandas"),("numpy","numpy"),
+                  ("openpyxl","openpyxl"),("plotly","plotly")]:
+      _ensure(_p, _i)
+
+No other external dependencies. Script must run with a single:
+  python ETF_Momentum_Test_1.py
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PRINT TO CONSOLE WHEN SCRIPT RUNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+  - "Downloading data for N ETFs..."
+  - "N ETFs loaded, M dropped (insufficient history)"
+  - Progress per rebalance date: "2023-04-03 | Held: 6 | Cash: ₹X | Portfolio: ₹Y"
+  - Final summary block with all key metrics
+  - "Saved: ETF_Momentum_Test_1_Results.xlsx"
+  - "Saved: ETF_Momentum_Test_1_Report.html"
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IMPORTANT IMPLEMENTATION NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+1. Use Close prices only (not Adj Close) — yfinance auto-adjusts for splits
+2. For the 200 DMA: use the last DMA_PERIOD available trading days of Close,
+   not a calendar-day window
+3. Lookback returns use positional indexing: iloc[-LB] — not date arithmetic
+4. ETFs with no data row on a rebalance date: use the most recent available price
+   (forward-fill gaps, but never look ahead)
+5. Handle yfinance MultiIndex columns gracefully (flatten if needed)
+6. Benchmark (Nifty 500 ^CRSLDX): use for comparison only — it is never traded
+7. All monetary values in INR — use ₹ symbol in output
+8. Trade IDs should be sequential integers starting from 1
+9. The script should handle the case where some C54 ETFs have no yfinance data
+   (newly listed or delisted) — skip them silently with a console warning
+10. Use warnings.filterwarnings("ignore") at the top
+11. WINDOWS UTF-8 FIX — add this immediately after "import sys", before any print:
+      if hasattr(sys.stdout, 'reconfigure'):
+          sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    Without this, printing ₹ crashes on Windows (cp1252 codec error).
+12. SELF-CONTAINED HTML — do NOT use CDN script tags. Instead:
+      _first_fig = [True]
+      def fig_to_div(fig):
+          if _first_fig[0]:
+              _first_fig[0] = False
+              return pyo.plot(fig, include_plotlyjs=True, output_type="div")
+          return pyo.plot(fig, include_plotlyjs=False, output_type="div")
+    This bundles Plotly JS inline in the first figure div. All subsequent
+    figures reuse it. File is ~4 MB larger but works offline and never breaks
+    due to a CDN timeout or network block.
+13. DAILY EQUITY CURVE — after the backtest loop, compute daily portfolio values:
+    a) Save port_state = {nse: qty} in each monthly_records entry (Step 8)
+    b) After the loop, iterate each monthly segment and use:
+         prices = etf_close[nse].reindex(seg_dates, method="ffill").fillna(0)
+         held_val += qty * prices
+       to get daily portfolio value between rebalances (holdings fixed between
+       rebalance dates, cash constant between rebalances)
+    c) Use daily_df["dd_pct"] for Section 4 (DD curve) — this gives smooth
+       curves that capture intra-month drawdowns, not just month-end snapshots
+    d) Use daily_df for Section 3 (equity curve) vs daily benchmark
+14. PIE CHART IN SUBPLOT — go.Pie() cannot go into a default "xy" subplot.
+    In make_subplots(), declare specs for the Pie position as "domain":
+      specs=[[{"type":"xy"},{"type":"xy"}],[{"type":"domain"},{"type":"xy"}]]
+    Without this, plotly raises "Trace type 'pie' is not compatible with
+    subplot type 'xy'" at runtime.
+15. Max drawdown in the DD chart annotation: use daily min (max_dd_daily),
+    not the monthly min (max_dd_pct) — daily data captures real intra-month
+    lows that monthly snapshots miss entirely.
+
+<span class="h-amber">═══════════════════════════════════════════════════════════════════════════════
+END OF PROMPT
+═══════════════════════════════════════════════════════════════════════════════</span>
+  </div>
+
+  <!-- Plain text for clipboard copy -->
+  <textarea id="raw-text">═══════════════════════════════════════════════════════════════════════════════
+MASTER PROMPT — ETF Momentum Rotation Backtest
+Paste this entire prompt into a new Claude conversation to get the full script.
+═══════════════════════════════════════════════════════════════════════════════
+
+Write a complete Python backtest script with the following exact specifications.
+Do not change any rules, parameters, or logic — implement exactly as described.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FILE NAME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ETF_Momentum_Test_1.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+USER INPUTS (ask at the top of the script as variables — easy to change)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+START_DATE      = "2021-01-01"    # backtest start date (YYYY-MM-DD)
+END_DATE        = "2026-08-31"    # backtest end date   (YYYY-MM-DD)
+INITIAL_CAPITAL = 1_000_000      # starting capital in INR (₹10 lakh default)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT DIRECTORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OUTPUT_DIR = Path(__file__).parent / "ETF_Momentum_Output"
+# Saves in a folder called ETF_Momentum_Output next to the script file.
+# Works on Windows, Mac, and Linux — no hardcoded drive letter or path.
+# Folder is created automatically if it does not exist.
+
+Use this at the top of the script:
+  from pathlib import Path
+  OUTPUT_DIR = Path(__file__).parent / "ETF_Momentum_Output"
+  OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SKIP LOGIC (check before building or running)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Add this logic at the very top of the script, before any data download:
+
+  EXCEL_PATH = OUTPUT_DIR / "ETF_Momentum_Test_1_Results.xlsx"
+  HTML_PATH  = OUTPUT_DIR / "ETF_Momentum_Test_1_Report.html"
+
+  # If BOTH output files already exist in OUTPUT_DIR, skip running the backtest:
+  #   - Print: "Outputs already exist. Skipping backtest."
+  #   - Print the full paths of the Excel and HTML files.
+  #   - Open the HTML file in the default browser: webbrowser.open(str(HTML_PATH))
+  #   - Exit immediately: sys.exit(0)
+  # Only run the full backtest if the output files are NOT both present.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CLAUDE RESPONSE FORMAT (print this status in your chat response)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+After completing each action, print a point-by-point status in your chat
+response using this exact format:
+
+SCENARIO A — First time (no script, no outputs exist):
+
+  ETF Momentum Rotation Backtest
+  ────────────────────────────────
+  [1] Skip check         → outputs not found — proceeding
+  [2] Writing script     → ETF_Momentum_Test_1.py ✓
+  [3] Auto-install       → yfinance ✓  pandas ✓  numpy ✓  openpyxl ✓  plotly ✓
+  [4] Running backtest   → downloading 54 ETFs... done
+  [5] Backtest loop      → N months processed ✓
+  [6] Metrics computed   → CAGR X% | MaxDD X% | Sharpe X.XX
+  [7] Excel saved        → ETF_Momentum_Test_1_Results.xlsx ✓
+  [8] HTML saved         → ETF_Momentum_Test_1_Report.html ✓
+  [9] Opening browser    → report launched ✓
+
+SCENARIO B — Second time (script exists AND both outputs already exist):
+
+  ETF Momentum Rotation Backtest
+  ────────────────────────────────
+  [1] Skip check         → both outputs found — skipping backtest
+  [2] Script             → ETF_Momentum_Test_1.py already exists ✓
+  [3] Outputs            → ETF_Momentum_Test_1_Results.xlsx already exists ✓
+                           ETF_Momentum_Test_1_Report.html already exists ✓
+  [4] Opening browser    → report launched ✓
+
+Fill in the actual numbers (months, CAGR, MaxDD, Sharpe) from the run.
+Do not skip any step line — show all steps even if a step was a no-op.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DATA SOURCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Use yfinance ONLY. Download daily OHLC data for all ETFs and NIFTY 500 index.
+- ETF data : download each symbol with yfinance, use the "Close" column
+- Index BM : "^CRSLDX" for Nifty 500 (buy-and-hold benchmark)
+- Data window: download from (START_DATE minus 400 calendar days) to END_DATE
+  so that the 200-DMA and 252-trading-day lookback are fully available from
+  START_DATE onwards
+- Drop any ETF that has fewer than 262 trading-day rows in the download
+  (insufficient history for the 12M lookback) — exclude it permanently
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ETF UNIVERSE — C54 (54 ETFs, hardcoded)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Use these exact yfinance symbols and category labels:
+
+Symbol (NSE)    yfinance Symbol     Category
+──────────────────────────────────────────────────────────
+NIFTYBEES       NIFTYBEES.NS        Broad_Equity
+JUNIORBEES      JUNIORBEES.NS       Broad_Equity
+MID150BEES      MID150BEES.NS       Broad_Equity
+MIDSELIETF      MIDSELIETF.NS       Broad_Equity
+MONIFTY500      MONIFTY500.NS       Broad_Equity
+HDFCSML250      HDFCSML250.NS       Broad_Equity
+MOM100          MOM100.NS           Broad_Equity
+BANKBEES        BANKBEES.NS         Banking_Finance
+PSUBNKBEES      PSUBNKBEES.NS       Banking_Finance
+PVTBANIETF      PVTBANIETF.NS       Banking_Finance
+FINIETF         FINIETF.NS          Banking_Finance
+ITBEES          ITBEES.NS           Sector
+PHARMABEES      PHARMABEES.NS       Sector
+AUTOBEES        AUTOBEES.NS         Sector
+CONSUMBEES      CONSUMBEES.NS       Sector
+CONSUMER        CONSUMER.NS         Sector
+FMCGIETF        FMCGIETF.NS         Sector
+CHEMICAL        CHEMICAL.NS         Sector
+METALIETF       METALIETF.NS        Sector
+OILIETF         OILIETF.NS          Sector
+COMMOIETF       COMMOIETF.NS        Sector
+INFRAIETF       INFRAIETF.NS        Sector
+CPSEETF         CPSEETF.NS          Sector
+ICICIB22        ICICIB22.NS         Sector
+MOCAPITAL       MOCAPITAL.NS        Sector
+MODEFENCE       MODEFENCE.NS        Sector
+MOREALTY        MOREALTY.NS         Sector
+MOTOUR          MOTOUR.NS           Sector
+GROWWPOWER      GROWWPOWER.NS       Sector
+GROWWRAIL       GROWWRAIL.NS        Sector
+GROWWHOSPI      GROWWHOSPI.NS       Sector
+DIVOPPBEES      DIVOPPBEES.NS       Thematic
+EVINDIA         EVINDIA.NS          Thematic
+INTERNET        INTERNET.NS         Thematic
+MNC             MNC.NS              Thematic
+SELECTIPO       SELECTIPO.NS        Thematic
+TOP10ADD        TOP10ADD.NS         Thematic
+LOWVOLIETF      LOWVOLIETF.NS       Factor
+NV20IETF        NV20IETF.NS         Factor
+QUAL30IETF      QUAL30IETF.NS       Factor
+NIFTYQLITY      NIFTYQLITY.NS       Factor
+MONQ50          MONQ50.NS           Factor
+HDFCGROWTH      HDFCGROWTH.NS       Factor
+MOM50           MOM50.NS            Factor
+MOMENTUM50      MOMENTUM50.NS       Factor
+MOVALUE         MOVALUE.NS          Factor
+MON100          MON100.NS           International
+MAFANG          MAFANG.NS           International
+HNGSNGBEES      HNGSNGBEES.NS       International
+GOLDBEES        GOLDBEES.NS         Gold_Silver
+SILVERBEES      SILVERBEES.NS       Gold_Silver
+LTGILTBEES      LTGILTBEES.NS       Bonds
+EBBETF0430      EBBETF0430.NS       Bonds
+GILT5YBEES      GILT5YBEES.NS       Bonds
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STRATEGY PARAMETERS (hardcoded — do not make these user-changeable)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+N_HOLD       = 6          # hold top 6 ETFs at all times
+LB           = [21, 63, 126, 252]           # lookback windows in trading days
+WEIGHTS      = [0.15, 0.40, 0.30, 0.15]    # 1M, 3M, 6M, 12M weights
+DMA_PERIOD   = 200        # 200-day moving average entry gate
+MIN_HISTORY  = 262        # minimum trading days needed (252 + 10 buffer)
+SL_PCT       = 0.15       # hard stop loss: sell if price <= entry * 0.85
+TRAIL_PCT    = 0.20       # trail stop: sell if price <= peak * 0.80
+LIQUID_RATE  = 0.05       # 5% p.a. on uninvested cash (liquid fund proxy)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MOMENTUM SCORE FORMULA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Score = ret_1m*0.15 + ret_3m*0.40 + ret_6m*0.30 + ret_12m*0.15
+
+Where:
+  ret_1m  = (Close[today] - Close[21 td ago])  / Close[21 td ago]  * 100
+  ret_3m  = (Close[today] - Close[63 td ago])  / Close[63 td ago]  * 100
+  ret_6m  = (Close[today] - Close[126 td ago]) / Close[126 td ago] * 100
+  ret_12m = (Close[today] - Close[252 td ago]) / Close[252 td ago] * 100
+
+td = trading days (use positional indexing on the sorted date index, not calendar days)
+Exclude any ETF that does not have at least MIN_HISTORY rows available on that date.
+Higher score = stronger momentum = ranked higher.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REBALANCING SCHEDULE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Rebalance on the FIRST TRADING DAY of each calendar month within [START_DATE, END_DATE].
+"First trading day" = first date in the price data for that month.
+All decisions (scoring, exits, entries) use the CLOSING PRICE on that rebalance date.
+No intra-month action — everything happens only on rebalance dates.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FULL REBALANCING SEQUENCE (run in this exact order every rebalance date)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1 : Accrue liquid interest on idle cash since last rebalance date
+           interest = cash * LIQUID_RATE / 365 * calendar_days_since_last_rebal
+
+Step 2 : Mark all held positions to market (update current_price for each)
+
+Step 3 : Update peak for each position
+           if current_price > peak: peak = current_price  (ratchet — never decreases)
+
+Step 4 : Compute momentum score for all ETFs that have enough history
+
+Step 5 : Rank all scored ETFs descending by score → identify target top 6
+
+Step 6 : Loop through all currently held ETFs — check exits in priority order:
+           EXIT 1 (Hard SL):  current_price <= entry_price * (1 - SL_PCT)  → SELL
+           EXIT 2 (Trail):    current_price <= peak_price  * (1 - TRAIL_PCT) → SELL
+           EXIT 3 (Rotation): ETF not in top 6 target → SELL
+           If none fire → HOLD
+           Add sell proceeds to cash.
+
+Step 7 : Loop through top 6 ETFs not currently held → check entry gate:
+           ENTRY GATE (DMA200): current_price > mean(Close[-DMA_PERIOD:])
+           If ABOVE 200 DMA → BUY
+             allocation = total_portfolio_value / N_HOLD
+             qty = floor(allocation / current_price)   ← always integer units
+             cost = qty * current_price
+             Deduct cost from cash. Record entry.
+           If BELOW 200 DMA → SKIP (slot stays empty, no substitution with #7)
+
+Step 8 : Record portfolio snapshot for this month
+
+total_portfolio_value = sum(qty * current_price for all held) + cash
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+POSITION SIZING RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- Equal weight: 1/N_HOLD of total portfolio per new entry
+- Qty = floor(target_allocation / entry_price)  — always whole units, no fractions
+- Residual cash from rounding stays in cash (earns liquid rate)
+- Existing positions are NOT rebalanced to maintain exact 1/6
+  (only new entries are sized at 1/6; existing holdings drift naturally)
+- If a top-6 ETF fails DMA200, that slot stays empty — do NOT substitute with #7
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TRADE RECORD — track this for every trade
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For each closed trade record:
+  trade_id, symbol, category, entry_date, exit_date,
+  entry_price, exit_price, qty,
+  cost (entry_price * qty), proceeds (exit_price * qty),
+  pnl_inr (proceeds - cost), pnl_pct ((exit_price/entry_price - 1)*100),
+  hold_days (calendar days from entry to exit),
+  peak_price (highest price seen during hold),
+  exit_reason ("SL" / "Trail" / "Rotation"),
+  momentum_score_at_entry
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PERFORMANCE METRICS TO COMPUTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+From monthly portfolio value series:
+  CAGR%          = ((final_value / initial_capital) ^ (1 / years)) - 1) * 100
+  MaxDD%         = max peak-to-trough drawdown in portfolio value * 100
+  Sharpe         = (avg_monthly_return - Rf/12) / std_monthly_return * sqrt(12)
+                   [Rf = 6% p.a. = 0.5% per month]
+  Sortino        = (avg_annual_excess_return) / downside_std * sqrt(12)
+                   [downside_std = std of negative monthly returns only]
+  Calmar         = CAGR% / abs(MaxDD%)
+  Volatility%    = std_monthly_return * sqrt(12) * 100
+  WinRate_M%     = % of rebalance months with positive return
+  BM_CAGR%       = Nifty 500 buy-and-hold CAGR for same period
+  Alpha%         = CAGR% - BM_CAGR%
+  Final_Value    = ending portfolio value in INR
+  N_Trades       = total closed trades
+  Trade_WR%      = % of closed trades with pnl_inr > 0
+  Avg_Hold_Days  = average calendar days per closed trade
+  Avg_PnL%       = average pnl_pct across all closed trades
+  Best_Trade%    = highest pnl_pct among all closed trades
+  Worst_Trade%   = lowest pnl_pct among all closed trades
+  Exit_SL        = count of trades exited via Hard SL
+  Exit_Trail     = count of trades exited via Trail stop
+  Exit_Rotation  = count of trades exited via Rotation
+
+Year-by-year annual returns: for each calendar year in the backtest.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT 1 — EXCEL FILE: ETF_Momentum_Test_1_Results.xlsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Sheet 1 — "Summary"
+  All performance metrics listed above (metric name | value), one per row.
+  Year-by-year returns included at the bottom.
+
+Sheet 2 — "Monthly_Portfolio"
+  One row per rebalance date:
+  rebal_date, month_label, portfolio_value, cash, n_held,
+  monthly_return%, cumulative_return%, drawdown%,
+  holdings (comma-separated symbols), exits (comma-sep), entries (comma-sep)
+
+Sheet 3 — "Closed_Trades"
+  All fields from the TRADE RECORD section above, sorted by exit_date.
+  Color-code: green rows = pnl_inr > 0, red rows = pnl_inr <= 0
+
+Sheet 4 — "Open_Positions"
+  All positions still open at END_DATE with:
+  symbol, category, entry_date, entry_price, current_price (last available),
+  qty, cost, current_value, unrealised_pnl_inr, unrealised_pnl%, hold_days
+
+Sheet 5 — "Momentum_Scores"
+  One row per (rebal_date, symbol) — the score computed for every ETF
+  at every rebalance date, plus whether it was in top 6 (1/0), and held (1/0)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT 2 — HTML FILE: ETF_Momentum_Test_1_Report.html
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Single self-contained HTML file (all charts inline — NO external CDN scripts).
+Use plotly.offline.plot for all charts. For the FIRST figure call use
+include_plotlyjs=True (bundles ~3.5 MB of JS inline — works offline, no CDN).
+For every subsequent figure call use include_plotlyjs=False.
+Do NOT add <script src="https://cdn.plot.ly/..."> to the HTML head.
+Dark background theme throughout (background #0D1B2A, text white/light gray).
+
+Include the following sections in order:
+
+  SECTION 1 — HEADER
+    Title: "ETF Momentum Rotation — Backtest Report"
+    Subtitle: date range + initial capital + universe size
+
+  SECTION 2 — KPI CARDS (top row)
+    Show as large cards: CAGR%, MaxDD%, Sharpe, Sortino, Calmar,
+    Trade WR%, Alpha%, Final Value ₹
+
+  SECTION 3 — PORTFOLIO VALUE CURVE (DAILY)
+    Line chart: portfolio value over time vs Nifty 500 buy-and-hold
+    (both normalised to 100 at start for comparison)
+    X-axis = DAILY trading dates (computed from daily equity series below)
+    Y-axis = normalised value
+    Two lines: "ETF Momentum" (amber) and "Nifty 500 B&H" (gray dashed)
+
+  SECTION 4 — DRAWDOWN CURVE (DAILY)
+    Area chart: portfolio drawdown % over time (always negative or zero)
+    MUST use the daily equity series — NOT monthly snapshots.
+    Monthly-only drawdown looks stepped/wrong; daily gives smooth curves.
+    Fill below the 0 line. Show max drawdown as a horizontal dashed line.
+
+  SECTION 5 — MONTHLY RETURNS HEATMAP
+    Grid: rows = years, columns = Jan–Dec
+    Cell value = monthly return % for that month
+    Color: green shades for positive, red shades for negative, gray = no data
+    Show the value inside each cell.
+
+  SECTION 6 — ANNUAL RETURNS BAR CHART
+    Bar chart: year on X-axis, annual return % on Y-axis
+    Green bars for positive years, red for negative.
+
+  SECTION 7 — TRADE ANALYSIS
+    Sub-section A: PnL distribution histogram
+      X = pnl_pct buckets, Y = trade count
+      Color: green for profit trades, red for loss trades
+    Sub-section B: Hold duration histogram
+      X = hold_days buckets, Y = trade count
+    Sub-section C: Exit reason pie chart
+      SL / Trail / Rotation breakdown
+    Sub-section D: Category win rate bar chart
+      X = ETF category, Y = win rate % for trades in that category
+
+  SECTION 8 — FULL CLOSED TRADES TABLE
+    Sortable HTML table with all closed trade fields.
+    Rows colored green (profit) / red (loss).
+    Include: Trade#, Symbol, Category, Entry Date, Exit Date,
+    Entry ₹, Exit ₹, Qty, Cost ₹, Proceeds ₹, PnL ₹, PnL%, Hold Days,
+    Peak ₹, Exit Reason
+
+  SECTION 9 — OPEN POSITIONS TABLE
+    Current holdings as of END_DATE with unrealised PnL.
+
+  SECTION 10 — STRATEGY RULES SUMMARY
+    Plain text / table listing all parameters used in this run.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LIBRARIES ALLOWED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  yfinance, pandas, numpy, math, openpyxl, plotly, datetime, pathlib, warnings
+
+AUTO-INSTALL: Add this block at the very top of the script (before all other imports)
+so missing libraries are installed automatically on a fresh machine:
+
+  import subprocess, sys
+
+  def _ensure(pkg, import_as=None):
+      try:
+          __import__(import_as or pkg)
+      except ImportError:
+          print(f"Installing {pkg}...")
+          subprocess.check_call([sys.executable, "-m", "pip", "install", pkg, "--quiet"])
+
+  for _p, _i in [("yfinance","yfinance"),("pandas","pandas"),("numpy","numpy"),
+                  ("openpyxl","openpyxl"),("plotly","plotly")]:
+      _ensure(_p, _i)
+
+No other external dependencies. Script must run with a single:
+  python ETF_Momentum_Test_1.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PRINT TO CONSOLE WHEN SCRIPT RUNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  - "Downloading data for N ETFs..."
+  - "N ETFs loaded, M dropped (insufficient history)"
+  - Progress per rebalance date: "2023-04-03 | Held: 6 | Cash: ₹X | Portfolio: ₹Y"
+  - Final summary block with all key metrics
+  - "Saved: ETF_Momentum_Test_1_Results.xlsx"
+  - "Saved: ETF_Momentum_Test_1_Report.html"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IMPORTANT IMPLEMENTATION NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Use Close prices only (not Adj Close) — yfinance auto-adjusts for splits
+2. For the 200 DMA: use the last DMA_PERIOD available trading days of Close,
+   not a calendar-day window
+3. Lookback returns use positional indexing: iloc[-LB] — not date arithmetic
+4. ETFs with no data row on a rebalance date: use the most recent available price
+   (forward-fill gaps, but never look ahead)
+5. Handle yfinance MultiIndex columns gracefully (flatten if needed)
+6. Benchmark (Nifty 500 ^CRSLDX): use for comparison only — it is never traded
+7. All monetary values in INR — use ₹ symbol in output
+8. Trade IDs should be sequential integers starting from 1
+9. The script should handle the case where some C54 ETFs have no yfinance data
+   (newly listed or delisted) — skip them silently with a console warning
+10. Use warnings.filterwarnings("ignore") at the top
+11. WINDOWS UTF-8 FIX — add this immediately after "import sys", before any print:
+      if hasattr(sys.stdout, 'reconfigure'):
+          sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    Without this, printing ₹ crashes on Windows (cp1252 codec error).
+12. SELF-CONTAINED HTML — do NOT use CDN script tags. Instead:
+      _first_fig = [True]
+      def fig_to_div(fig):
+          if _first_fig[0]:
+              _first_fig[0] = False
+              return pyo.plot(fig, include_plotlyjs=True, output_type="div")
+          return pyo.plot(fig, include_plotlyjs=False, output_type="div")
+    This bundles Plotly JS inline in the first figure div. All subsequent
+    figures reuse it. File is ~4 MB larger but works offline and never breaks
+    due to a CDN timeout or network block.
+13. DAILY EQUITY CURVE — after the backtest loop, compute daily portfolio values:
+    a) Save port_state = {nse: qty} in each monthly_records entry (Step 8)
+    b) After the loop, iterate each monthly segment and use:
+         prices = etf_close[nse].reindex(seg_dates, method="ffill").fillna(0)
+         held_val += qty * prices
+       to get daily portfolio value between rebalances (holdings fixed between
+       rebalance dates, cash constant between rebalances)
+    c) Use daily_df["dd_pct"] for Section 4 (DD curve) — this gives smooth
+       curves that capture intra-month drawdowns, not just month-end snapshots
+    d) Use daily_df for Section 3 (equity curve) vs daily benchmark
+14. PIE CHART IN SUBPLOT — go.Pie() cannot go into a default "xy" subplot.
+    In make_subplots(), declare specs for the Pie position as "domain":
+      specs=[[{"type":"xy"},{"type":"xy"}],[{"type":"domain"},{"type":"xy"}]]
+    Without this, plotly raises "Trace type 'pie' is not compatible with
+    subplot type 'xy'" at runtime.
+15. Max drawdown in the DD chart annotation: use daily min (max_dd_daily),
+    not the monthly min (max_dd_pct) — daily data captures real intra-month
+    lows that monthly snapshots miss entirely.
+
+═══════════════════════════════════════════════════════════════════════════════
+END OF PROMPT
+═══════════════════════════════════════════════════════════════════════════════</textarea>
+
+  <div class="footer">
+    Strategy: ETF Momentum Rotation A03 &nbsp;|&nbsp; Universe: C54 (54 ETFs) &nbsp;|&nbsp; Generated 2026-09-02
+  </div>
+
+</div>
+
+<script>
+function copyPrompt() {
+  var ta = document.getElementById('raw-text');
+  ta.select();
+  document.execCommand('copy');
+  var btn = document.querySelector('.copy-btn');
+  btn.textContent = '✓ Copied!';
+  btn.style.background = '#4ADE80';
+  setTimeout(function() {
+    btn.textContent = '⌘ Copy Full Prompt';
+    btn.style.background = '#F5A623';
+  }, 2000);
+}
+</script>
+</body>
+</html>

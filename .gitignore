@@ -1,0 +1,18 @@
+# Local data and outputs
+data/*
+!data/.gitkeep
+runs/*
+!runs/.gitkeep
+
+# Holdings are personal; keep only the folder
+holdings/*
+!holdings/.gitkeep
+
+# Secrets
+.env
+*.secret
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
